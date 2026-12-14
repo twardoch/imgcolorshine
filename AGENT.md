@@ -15,7 +15,7 @@
 - Reduce cognitive load, beautify code
 - Modularize repeated logic into concise, single-purpose functions
 - Favor flat over nested structures
-- Consistently keep, document, update and consult the holistic overview mental image of the codebase. 
+- Consistently keep, document, update and consult the holistic overview mental image of the codebase.
 
 ## Keep track of paths
 
@@ -42,12 +42,12 @@ In each source file, maintain the up-to-date `this_file` record that shows the p
 # this_file: PATH_TO_CURRENT_FILE
 ```
 
-Work in rounds: 
+Work in rounds:
 
-- Create `PLAN.md` as a detailed flat plan with `[ ]` items. 
-- Identify the most important TODO items, and create `TODO.md` with `[ ]` items. 
-- Implement the changes. 
-- Update `PLAN.md` and `TODO.md` as you go. 
+- Create `PLAN.md` as a detailed flat plan with `[ ]` items.
+- Identify the most important TODO items, and create `TODO.md` with `[ ]` items.
+- Implement the changes.
+- Update `PLAN.md` and `TODO.md` as you go.
 - After each round of changes, update `CHANGELOG.md` with the changes.
 - Update `README.md` to reflect the changes.
 
@@ -70,10 +70,10 @@ Transform image colors using OKLCH color attractors - a physics-inspired tool th
 `imgcolorshine` is a high-performance image color transformation tool that uses a physics-inspired model to transform images. It works by defining "attractor" colors that pull the image's colors toward them, similar to gravitational attraction. All operations are performed in the perceptually uniform OKLCH color space, ensuring natural and visually pleasing results.
 
 1. **Perceptually Uniform**: Uses OKLCH color space for intuitive, natural-looking transformations
-2. **Physics-Inspired**: Gravitational model provides smooth, organic color transitions
-3. **Blazing Fast**: 100x+ faster than naive implementations through multiple optimization layers
-4. **Production Ready**: Comprehensive test suite, professional gamut mapping, memory efficient
-5. **Flexible**: Fine-grained control over color channels and transformation parameters
+1. **Physics-Inspired**: Gravitational model provides smooth, organic color transitions
+1. **Blazing Fast**: 100x+ faster than naive implementations through multiple optimization layers
+1. **Production Ready**: Comprehensive test suite, professional gamut mapping, memory efficient
+1. **Flexible**: Fine-grained control over color channels and transformation parameters
 
 ## Key Features
 
@@ -106,6 +106,7 @@ pip install -e .
 ### Optional Dependencies
 
 For GPU acceleration:
+
 ```bash
 pip install cupy-cuda11x  # For CUDA 11.x
 # or
@@ -123,6 +124,7 @@ imgcolorshine shine photo.jpg "orange;50;75"
 ```
 
 This command:
+
 - Loads `photo.jpg`
 - Creates an orange color attractor with 50% tolerance and 75% strength
 - Saves the result as `photo_colorshine.jpg`
@@ -151,47 +153,50 @@ imgcolorshine shine INPUT_IMAGE ATTRACTOR1 [ATTRACTOR2 ...] [OPTIONS]
 Each attractor is specified as: `"color;tolerance;strength"`
 
 - **color**: Any CSS color
+
   - Named: `"red"`, `"blue"`, `"forestgreen"`
   - Hex: `"#ff0000"`, `"#00ff00"`
   - RGB: `"rgb(255, 0, 0)"`, `"rgba(0, 255, 0, 0.5)"`
   - HSL: `"hsl(120, 100%, 50%)"`
   - OKLCH: `"oklch(70% 0.2 120)"`
-  
+
 - **tolerance** (0-100): Radius of influence
+
   - 0-20: Only very similar colors affected
   - 30-60: Moderate range of influence
   - 70-100: Broad influence across many colors
-  
+
 - **strength** (0-200): Transformation intensity
+
   - 0-30: Subtle shifts, original color dominates
   - 40-70: Noticeable but natural transformations
   - 80-100: Strong pull toward attractor (fall-off still applies)
   - 100-200: Extended range – progressively flattens the fall-off curve
 
-Tolerance of 0% influences no pixels, tolerance of 100% influences all pixels, and tolerance of 50% influences that half of the pixels that are more similar to the attractor than the other half. 
+Tolerance of 0% influences no pixels, tolerance of 100% influences all pixels, and tolerance of 50% influences that half of the pixels that are more similar to the attractor than the other half.
 
-The actual influence of the attractor onto a given pixel should always stronger if the pixel is more similar to the attractor, and less strong if it's less similar. 
+The actual influence of the attractor onto a given pixel should always stronger if the pixel is more similar to the attractor, and less strong if it's less similar.
 
-The strength of 100% means that the influence of the attractor onto the pixels that are most similar to the attractor is full, that is, these pixels take on the hue and/or saturation and/or luminance of the attractor. But for pixels that are less similar, there's a falloff. 
+The strength of 100% means that the influence of the attractor onto the pixels that are most similar to the attractor is full, that is, these pixels take on the hue and/or saturation and/or luminance of the attractor. But for pixels that are less similar, there's a falloff.
 
-Aa strength of 50% means that the influence is 50% but only on the most similar pixels, that is, the new value of H or S or L becomes 50% of the old one and 50% of the new one. But the strength of the influence always falls off, the less similar the pixel is to the attractor. 
+Aa strength of 50% means that the influence is 50% but only on the most similar pixels, that is, the new value of H or S or L becomes 50% of the old one and 50% of the new one. But the strength of the influence always falls off, the less similar the pixel is to the attractor.
 
-The strength of 200% means there is no falloff: the influence is always full within the tolerance. 
+The strength of 200% means there is no falloff: the influence is always full within the tolerance.
 
 ### Command Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `--output_image` | PATH | Auto | Output file path |
-| `--luminance` | BOOL | True | Transform lightness channel |
-| `--saturation` | BOOL | True | Transform chroma channel |
-| `--hue` | BOOL | True | Transform hue channel |
-| `--verbose` | BOOL | False | Enable detailed logging |
-| `--tile_size` | INT | 1024 | Tile size for large images |
-| `--gpu` | BOOL | True | Use GPU if available |
-| `--lut_size` | INT | 0 | 3D LUT size (0=disabled, 65=recommended) |
-| `--hierarchical` | BOOL | False | Multi-resolution processing |
-| `--spatial_accel` | BOOL | True | Spatial acceleration structures |
+| Option            | Type | Default | Description                              |
+| ----------------- | ---- | ------- | ---------------------------------------- |
+| `--output_image`  | PATH | Auto    | Output file path                         |
+| `--luminance`     | BOOL | True    | Transform lightness channel              |
+| `--saturation`    | BOOL | True    | Transform chroma channel                 |
+| `--hue`           | BOOL | True    | Transform hue channel                    |
+| `--verbose`       | BOOL | False   | Enable detailed logging                  |
+| `--tile_size`     | INT  | 1024    | Tile size for large images               |
+| `--gpu`           | BOOL | True    | Use GPU if available                     |
+| `--lut_size`      | INT  | 0       | 3D LUT size (0=disabled, 65=recommended) |
+| `--hierarchical`  | BOOL | False   | Multi-resolution processing              |
+| `--spatial_accel` | BOOL | True    | Spatial acceleration structures          |
 
 ### Advanced Examples
 
@@ -234,20 +239,24 @@ done
 ## How It Works
 
 ### The Attraction Model: "Pull" vs "Replace"
+
 `imgcolorshine` uses a **"pull" model**, not a "replace" model. Colors are gradually pulled toward attractors, creating natural, smooth transitions.
 
 ### The Transformation Process
-1.  **Color Space**: All operations happen in the perceptually uniform OKLCH color space.
-2.  **Attraction Model**: Each attractor's influence is determined by:
-    -   **Tolerance (0-100)**: This is a **percentile**. `tolerance=50` means the attractor will influence the 50% of the image's pixels that are most similar to it. This makes the effect adaptive to each image's unique color palette.
-    -   **Strength (0-200)**: This controls the **intensity of the pull** – and, beyond 100, how much the raised-cosine fall-off is overridden.
-3.  **Blending**: Influences from multiple attractors are blended using a normalized, weighted average.
-4.  **Gamut Mapping**: Any resulting colors that are outside the displayable sRGB gamut are carefully mapped back in, preserving the perceived color as much as possible.
+
+1. **Color Space**: All operations happen in the perceptually uniform OKLCH color space.
+1. **Attraction Model**: Each attractor's influence is determined by:
+   - **Tolerance (0-100)**: This is a **percentile**. `tolerance=50` means the attractor will influence the 50% of the image's pixels that are most similar to it. This makes the effect adaptive to each image's unique color palette.
+   - **Strength (0-200)**: This controls the **intensity of the pull** – and, beyond 100, how much the raised-cosine fall-off is overridden.
+1. **Blending**: Influences from multiple attractors are blended using a normalized, weighted average.
+1. **Gamut Mapping**: Any resulting colors that are outside the displayable sRGB gamut are carefully mapped back in, preserving the perceived color as much as possible.
 
 ## Performance
+
 The refactored codebase is optimized for correctness and maintainability. Performance is enhanced through:
--   **Numba**: Critical numerical loops are JIT-compiled to C-like speed.
--   **Mypyc**: Core modules are compiled into native C extensions, removing Python interpreter overhead.
+
+- **Numba**: Critical numerical loops are JIT-compiled to C-like speed.
+- **Mypyc**: Core modules are compiled into native C extensions, removing Python interpreter overhead.
 
 A 2048x2048 image is processed in a few seconds on a modern machine.
 
@@ -285,11 +294,11 @@ imgcolorshine/
 ### Key Design Principles
 
 1. **Modular Architecture**: Clear separation of concerns
-2. **Performance First**: Multiple optimization paths
-3. **Fallback Chain**: GPU → LUT → CPU Numba → Pure Python
-4. **Type Safety**: Comprehensive type hints
-5. **Memory Efficiency**: Streaming and tiling for large images
-6. **Test Coverage**: 50%+ coverage with comprehensive test suite
+1. **Performance First**: Multiple optimization paths
+1. **Fallback Chain**: GPU → LUT → CPU Numba → Pure Python
+1. **Type Safety**: Comprehensive type hints
+1. **Memory Efficiency**: Streaming and tiling for large images
+1. **Test Coverage**: 50%+ coverage with comprehensive test suite
 
 ## Development
 
@@ -396,4 +405,3 @@ transformed = transformer.transform_image(
 
 processor.save_image(transformed, "output.jpg")
 ```
-

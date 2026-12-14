@@ -1,10 +1,13 @@
 # Development Plan for imgcolorshine-rs
 
 ## Overview
+
 This is the Rust port of imgcolorshine, a high-performance image color transformation tool that uses physics-inspired color attractors in perceptually uniform OKLCH color space.
 
 ## Phase 1: Core Implementation (95% Complete) ✅
+
 ### ✅ Completed
+
 - Project structure setup
 - Basic module organization (color, transform, io, cli, error)
 - Color engine foundation with OKLCH support
@@ -23,15 +26,19 @@ This is the Rust port of imgcolorshine, a high-performance image color transform
 - README.md created
 
 ### 📋 TODO
+
 - Implement proper gamut mapping algorithm
 - Add more comprehensive error handling
 - Improve CSS color parsing to support more formats
 
 ## Phase 2: Performance Optimizations (5% Complete)
+
 ### ✅ Completed
+
 - Basic multi-threading with rayon (already integrated)
 
 ### 📋 TODO
+
 - SIMD acceleration using the `wide` crate
 - GPU acceleration support (optional feature)
 - LUT (Look-Up Table) caching
@@ -40,12 +47,15 @@ This is the Rust port of imgcolorshine, a high-performance image color transform
 - Benchmark and profile performance
 
 ## Phase 3: Advanced Features (10% Complete)
+
 ### ✅ Completed
+
 - Multi-attractor support
 - Channel-specific transformations (L, C, H independently)
 - Extended strength mode (0-200)
 
 ### 📋 TODO
+
 - More falloff curve types (gaussian, linear, etc.)
 - Advanced blending modes
 - Color space conversion options
@@ -53,13 +63,16 @@ This is the Rust port of imgcolorshine, a high-performance image color transform
 - Mask-based transformations
 
 ## Phase 4: Testing & Documentation (20% Complete)
+
 ### ✅ Completed
+
 - Basic module tests
 - README.md with usage examples
 - CHANGELOG.md
 - TODO.md and PLAN.md
 
 ### 📋 TODO
+
 - Comprehensive unit test suite
 - Integration tests
 - Performance benchmarks
@@ -69,11 +82,14 @@ This is the Rust port of imgcolorshine, a high-performance image color transform
 - Example gallery
 
 ## Phase 5: Release Preparation (5% Complete)
+
 ### ✅ Completed
+
 - Basic project structure
 - Functional CLI application
 
 ### 📋 TODO
+
 - CI/CD pipeline setup
 - Cross-platform builds
 - Package for crates.io
@@ -82,6 +98,7 @@ This is the Rust port of imgcolorshine, a high-performance image color transform
 - Installation documentation
 
 ## Current Status Summary
+
 - **Overall Progress**: ~40%
 - **Phase 1**: 95% - Core functionality complete and working
 - **Phase 2**: 5% - Basic parallelization done
@@ -90,16 +107,18 @@ This is the Rust port of imgcolorshine, a high-performance image color transform
 - **Phase 5**: 5% - Project structure ready
 
 ## Next Immediate Steps (Priority Order)
+
 1. Add comprehensive unit tests for all modules
-2. Implement proper gamut mapping
-3. Add more CSS color format support
-4. Create integration tests
-5. Add SIMD optimizations
-6. Create benchmark suite
-7. Improve error messages
-8. Add progress reporting
+1. Implement proper gamut mapping
+1. Add more CSS color format support
+1. Create integration tests
+1. Add SIMD optimizations
+1. Create benchmark suite
+1. Improve error messages
+1. Add progress reporting
 
 ## Success Metrics
+
 - [x] Application compiles without warnings
 - [x] Can process images with color attractors
 - [x] CLI interface works as expected

@@ -4,72 +4,60 @@
 
 _**User**_
 
-Read @TODO.md and fix Phase 1 
+Read @TODO.md and fix Phase 1
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
-
-
----
+______________________________________________________________________
 
 Read file: src/imgcolorshine/color_engine.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: src/imgcolorshine/transforms.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 <details>
             <summary>Searched codebase "class ImageProcessor" • **3** results</summary>
-        
-| File |
-|------|
+
+| File        |
+| ----------- |
 | `undefined` |
 | `undefined` |
 | `undefined` |
 
 </details>
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "should_use_tiling(" • **2** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/imgcolorshine/src/imgcolorshine/transforms.py` | L277 | `if processor.should_use_tiling(w, h):` |
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/imgcolorshine/src/imgcolorshine/image_io.py` | L236 | `def should_use_tiling(self, width: int, height: int, max_memory_mb: int = 2048) -> bool:` |
+
+| File                                                                                                 | Line | Match                                                                                      |
+| ---------------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------ |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/imgcolorshine/src/imgcolorshine/transforms.py` | L277 | `if processor.should_use_tiling(w, h):`                                                    |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/imgcolorshine/src/imgcolorshine/image_io.py`   | L236 | `def should_use_tiling(self, width: int, height: int, max_memory_mb: int = 2048) -> bool:` |
 
 </details>
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: src/imgcolorshine/image_io.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
           - src/imgcolorshine/imgcolorshine.py
@@ -90,43 +78,33 @@ Read file: src/imgcolorshine/image_io.py
   
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: src/imgcolorshine/transforms.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: src/imgcolorshine/transforms.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: pyproject.toml
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: src/imgcolorshine/transforms.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
           """
@@ -138,11 +116,9 @@ Read file: src/imgcolorshine/transforms.py
   
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
           """
@@ -156,11 +132,9 @@ Read file: src/imgcolorshine/transforms.py
   
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
           """
@@ -173,38 +147,34 @@ Read file: src/imgcolorshine/transforms.py
           flat_oklab = oklab_image.reshape(-1, 3)
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: TODO.md
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
-  ```
-  
-- 1. Fix the problem that it shows `Transforming 946×1280 image with 1 attractors` but the image is actually 1280 x 946.
-- 
-- 2. Fix error is `TypeError: 'float' object cannot be interpreted as an integer`
-- 
-- 3. Generally it’s a bit slow. Do we use optimized code, like numba etc.? 
-+ - [x] Fix the problem that it shows `Transforming 946×1280 image with 1 attractors` but the image is actually 1280 × 946.
-+ -
-+ - [x] Fix error `TypeError: 'float' object cannot be interpreted as an integer` (cast shape dimensions to `int` before reshape).
-+ -
-+ - [ ] Improve performance. Initial optimizations are in place (Numba kernels, minor clean-ups), but further profiling is still required.
-+ 
-+ 2. Generally it's a bit slow. Do we use optimized code, like numba etc.? 
-  
-  
 ```
+
+- 1. Fix the problem that it shows `Transforming 946×1280 image with 1 attractors` but the image is actually 1280 x 946.
+-
+- 2. Fix error is `TypeError: 'float' object cannot be interpreted as an integer`
+-
+- 3. Generally it’s a bit slow. Do we use optimized code, like numba etc.?
+
+* - [x] Fix the problem that it shows `Transforming 946×1280 image with 1 attractors` but the image is actually 1280 × 946.
+* -
+* - [x] Fix error `TypeError: 'float' object cannot be interpreted as an integer` (cast shape dimensions to `int` before reshape).
+* -
+* - [ ] Improve performance. Initial optimizations are in place (Numba kernels, minor clean-ups), but further profiling is still required.
+*
+* 2. Generally it's a bit slow. Do we use optimized code, like numba etc.?
+
+````
 
 ---
 
@@ -294,7 +264,7 @@ Read file: src/imgcolorshine/color_engine.py
 +         height, width = map(int, oklab_image.shape[:2])
           flat_oklab = oklab_image.reshape(-1, 3)
   
-```
+````
 
 ```diff
               if not color.in_gamut("srgb"):
@@ -316,9 +286,6 @@ Read file: src/imgcolorshine/color_engine.py
   
 ```
 
----
+______________________________________________________________________
 
-
-
----
-
+______________________________________________________________________

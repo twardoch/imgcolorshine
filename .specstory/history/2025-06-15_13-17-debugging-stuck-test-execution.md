@@ -6,397 +6,391 @@ _**User**_
 
 e: float32
 
- tests/test_optimizations.py::test_combined_optimizations ⨯                                                    38% ███▊      
- tests/test_package.py::test_version ✓                                                                         44% ████▍     ^C^C
+tests/test_optimizations.py::test_combined_optimizations ⨯ 38% ███▊\
+tests/test_package.py::test_version ✓ 44% ████▍ ^C^C
 =================================================== slowest 10 durations ====================================================
-6.69s call     tests/test_optimizations.py::test_hierarchical_processing
-4.10s call     tests/test_optimizations.py::test_combined_optimizations
-0.83s call     tests/test_correctness.py::test_single_pixel_conversion
-0.53s call     tests/test_optimizations.py::test_spatial_acceleration
-0.01s call     tests/test_correctness.py::test_oklch_conversions
+6.69s call tests/test_optimizations.py::test_hierarchical_processing
+4.10s call tests/test_optimizations.py::test_combined_optimizations
+0.83s call tests/test_correctness.py::test_single_pixel_conversion
+0.53s call tests/test_optimizations.py::test_spatial_acceleration
+0.01s call tests/test_correctness.py::test_oklch_conversions
 
-(5 durations < 0.005s hidden.  Use -vv to show these durations.)
+(5 durations < 0.005s hidden. Use -vv to show these durations.)
 ================================================== short test summary info ==================================================
-FAILED tests/test_correctness.py::test_batch_conversion - AttributeError: module 'imgcolorshine.trans_numba' has no attribute 'srgb_to_oklab_batch'. Did you mean: 'srgb_to_oklab_...
-FAILED tests/test_optimizations.py::test_hierarchical_processing - Failed: Expected None, but test returned array([[[113.76693  ,   5.9024158, 171.85643  ],
-FAILED tests/test_optimizations.py::test_spatial_acceleration - Failed: Expected None, but test returned array([[[ 79.17753 ,  16.474401, 143.998   ],
-FAILED tests/test_optimizations.py::test_combined_optimizations - Failed: Expected None, but test returned array([[[177.10117 ,   0.      , 112.79337 ],
+FAILED tests/test_correctness.py::test_batch_conversion - AttributeError: module 'imgcolorshine.trans_numba' has no attribute 'srgb_to_oklab_batch'. Did you mean: 'srgb_to_oklab\_...
+FAILED tests/test_optimizations.py::test_hierarchical_processing - Failed: Expected None, but test returned array(\[\[[113.76693 , 5.9024158, 171.85643 ],
+FAILED tests/test_optimizations.py::test_spatial_acceleration - Failed: Expected None, but test returned array(\[\[[ 79.17753 , 16.474401, 143.998 ],
+FAILED tests/test_optimizations.py::test_combined_optimizations - Failed: Expected None, but test returned array(\[\[[177.10117 , 0. , 112.79337 ],
 
 Results (170.08s (0:02:50)):
-       3 passed
-       4 failed
-         - tests/test_correctness.py:73 test_batch_conversion
-         - tests/test_optimizations.py:43 test_hierarchical_processing
-         - tests/test_optimizations.py:95 test_spatial_acceleration
-         - tests/test_optimizations.py:157 test_combined_optimizations
+3 passed
+4 failed
+\- tests/test_correctness.py:73 test_batch_conversion
+\- tests/test_optimizations.py:43 test_hierarchical_processing
+\- tests/test_optimizations.py:95 test_spatial_acceleration
+\- tests/test_optimizations.py:157 test_combined_optimizations
 Traceback (most recent call last):
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/main.py", line 289, in wrap_session
-    session.exitstatus = doit(config, session) or 0
-                         ^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/main.py", line 343, in _main
-    config.hook.pytest_runtestloop(session=session)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512, in __call__
-    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120, in _hookexec
-    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 167, in _multicall
-    raise exception
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/terminal.py", line 685, in pytest_runtestloop
-    result = yield
-             ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/logging.py", line 801, in pytest_runtestloop
-    return (yield)  # Run all the tests.
-            ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pytest_cov/plugin.py", line 340, in pytest_runtestloop
-    result = yield
-             ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121, in _multicall
-    res = hook_impl.function(*args)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/main.py", line 367, in pytest_runtestloop
-    item.config.hook.pytest_runtest_protocol(item=item, nextitem=nextitem)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512, in __call__
-    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120, in _hookexec
-    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 167, in _multicall
-    raise exception
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/warnings.py", line 90, in pytest_runtest_protocol
-    return (yield)
-            ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/assertion/__init__.py", line 192, in pytest_runtest_protocol
-    return (yield)
-            ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 53, in run_old_style_hookwrapper
-    return result.get_result()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
-    raise exc.with_traceback(tb)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 38, in run_old_style_hookwrapper
-    res = yield
-          ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/unittest.py", line 427, in pytest_runtest_protocol
-    res = yield
-          ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/faulthandler.py", line 88, in pytest_runtest_protocol
-    return (yield)
-            ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121, in _multicall
-    res = hook_impl.function(*args)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/flaky/flaky_pytest_plugin.py", line 89, in pytest_runtest_protocol
-    self.runner.pytest_runtest_protocol(item, nextitem)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/runner.py", line 117, in pytest_runtest_protocol
-    runtestprotocol(item, nextitem=nextitem)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/runner.py", line 136, in runtestprotocol
-    reports.append(call_and_report(item, "call", log))
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/flaky/flaky_pytest_plugin.py", line 149, in call_and_report
-    call = _call_runtest_hook(item, when, **kwds)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/flaky/flaky_pytest_plugin.py", line 145, in _call_runtest_hook
-    return runner.CallInfo.from_call(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/runner.py", line 344, in from_call
-    result: TResult | None = func()
-                             ^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/flaky/flaky_pytest_plugin.py", line 146, in <lambda>
-    lambda: ihook(item=item, **kwds), when=when, reraise=reraise
-            ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512, in __call__
-    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120, in _hookexec
-    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 167, in _multicall
-    raise exception
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/logging.py", line 850, in pytest_runtest_call
-    yield
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 53, in run_old_style_hookwrapper
-    return result.get_result()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
-    raise exc.with_traceback(tb)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 38, in run_old_style_hookwrapper
-    res = yield
-          ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/capture.py", line 900, in pytest_runtest_call
-    return (yield)
-            ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 53, in run_old_style_hookwrapper
-    return result.get_result()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
-    raise exc.with_traceback(tb)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 38, in run_old_style_hookwrapper
-    res = yield
-          ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 53, in run_old_style_hookwrapper
-    return result.get_result()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
-    raise exc.with_traceback(tb)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 38, in run_old_style_hookwrapper
-    res = yield
-          ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 53, in run_old_style_hookwrapper
-    return result.get_result()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
-    raise exc.with_traceback(tb)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 38, in run_old_style_hookwrapper
-    res = yield
-          ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/skipping.py", line 263, in pytest_runtest_call
-    return (yield)
-            ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121, in _multicall
-    res = hook_impl.function(*args)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/runner.py", line 178, in pytest_runtest_call
-    item.runtest()
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/python.py", line 1670, in runtest
-    self.ihook.pytest_pyfunc_call(pyfuncitem=self)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512, in __call__
-    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120, in _hookexec
-    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 167, in _multicall
-    raise exception
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 53, in run_old_style_hookwrapper
-    return result.get_result()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
-    raise exc.with_traceback(tb)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 38, in run_old_style_hookwrapper
-    res = yield
-          ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 139, in _multicall
-    teardown.throw(exception)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 53, in run_old_style_hookwrapper
-    return result.get_result()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
-    raise exc.with_traceback(tb)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 38, in run_old_style_hookwrapper
-    res = yield
-          ^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121, in _multicall
-    res = hook_impl.function(*args)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/python.py", line 156, in pytest_pyfunc_call
-    result = testfunction(**testargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/adam/Developer/vcs/github.twardoch/pub/imgcolorshine/tests/test_performance.py", line 107, in test_performance_comparison
-    _ = color.convert("oklab")
-        ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/coloraide/color.py", line 627, in convert
-    this = self if in_place else self.clone()
-                                 ^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/coloraide/color.py", line 603, in clone
-    return self.new(self.space(), self[:-1], self[-1])
-                                  ~~~~^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/coloraide/color.py", line 205, in __getitem__
-    def __getitem__(self, i: str | int | slice) -> float | Vector:
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/main.py", line 289, in wrap_session
+session.exitstatus = doit(config, session) or 0
+^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/main.py", line 343, in \_main
+config.hook.pytest_runtestloop(session=session)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_hooks.py", line 512, in __call__
+return self.\_hookexec(self.name, self.\_hookimpls.copy(), kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_manager.py", line 120, in \_hookexec
+return self.\_inner_hookexec(hook_name, methods, kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 167, in \_multicall
+raise exception
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/terminal.py", line 685, in pytest_runtestloop
+result = yield
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/logging.py", line 801, in pytest_runtestloop
+return (yield) # Run all the tests.
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pytest_cov/plugin.py", line 340, in pytest_runtestloop
+result = yield
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 121, in \_multicall
+res = hook_impl.function(\*args)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/main.py", line 367, in pytest_runtestloop
+item.config.hook.pytest_runtest_protocol(item=item, nextitem=nextitem)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_hooks.py", line 512, in __call__
+return self.\_hookexec(self.name, self.\_hookimpls.copy(), kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_manager.py", line 120, in \_hookexec
+return self.\_inner_hookexec(hook_name, methods, kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 167, in \_multicall
+raise exception
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/warnings.py", line 90, in pytest_runtest_protocol
+return (yield)
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/assertion/__init__.py", line 192, in pytest_runtest_protocol
+return (yield)
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 53, in run_old_style_hookwrapper
+return result.get_result()
+^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_result.py", line 103, in get_result
+raise exc.with_traceback(tb)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 38, in run_old_style_hookwrapper
+res = yield
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/unittest.py", line 427, in pytest_runtest_protocol
+res = yield
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/faulthandler.py", line 88, in pytest_runtest_protocol
+return (yield)
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 121, in \_multicall
+res = hook_impl.function(\*args)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/flaky/flaky_pytest_plugin.py", line 89, in pytest_runtest_protocol
+self.runner.pytest_runtest_protocol(item, nextitem)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/runner.py", line 117, in pytest_runtest_protocol
+runtestprotocol(item, nextitem=nextitem)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/runner.py", line 136, in runtestprotocol
+reports.append(call_and_report(item, "call", log))
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/flaky/flaky_pytest_plugin.py", line 149, in call_and_report
+call = \_call_runtest_hook(item, when, \*\*kwds)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/flaky/flaky_pytest_plugin.py", line 145, in \_call_runtest_hook
+return runner.CallInfo.from_call(
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/runner.py", line 344, in from_call
+result: TResult | None = func()
+^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/flaky/flaky_pytest_plugin.py", line 146, in <lambda>
+lambda: ihook(item=item, \*\*kwds), when=when, reraise=reraise
+^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_hooks.py", line 512, in __call__
+return self.\_hookexec(self.name, self.\_hookimpls.copy(), kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_manager.py", line 120, in \_hookexec
+return self.\_inner_hookexec(hook_name, methods, kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 167, in \_multicall
+raise exception
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/logging.py", line 850, in pytest_runtest_call
+yield
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 53, in run_old_style_hookwrapper
+return result.get_result()
+^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_result.py", line 103, in get_result
+raise exc.with_traceback(tb)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 38, in run_old_style_hookwrapper
+res = yield
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/capture.py", line 900, in pytest_runtest_call
+return (yield)
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 53, in run_old_style_hookwrapper
+return result.get_result()
+^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_result.py", line 103, in get_result
+raise exc.with_traceback(tb)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 38, in run_old_style_hookwrapper
+res = yield
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 53, in run_old_style_hookwrapper
+return result.get_result()
+^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_result.py", line 103, in get_result
+raise exc.with_traceback(tb)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 38, in run_old_style_hookwrapper
+res = yield
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 53, in run_old_style_hookwrapper
+return result.get_result()
+^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_result.py", line 103, in get_result
+raise exc.with_traceback(tb)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 38, in run_old_style_hookwrapper
+res = yield
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/skipping.py", line 263, in pytest_runtest_call
+return (yield)
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 121, in \_multicall
+res = hook_impl.function(\*args)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/runner.py", line 178, in pytest_runtest_call
+item.runtest()
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/python.py", line 1670, in runtest
+self.ihook.pytest_pyfunc_call(pyfuncitem=self)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_hooks.py", line 512, in __call__
+return self.\_hookexec(self.name, self.\_hookimpls.copy(), kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_manager.py", line 120, in \_hookexec
+return self.\_inner_hookexec(hook_name, methods, kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 167, in \_multicall
+raise exception
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 53, in run_old_style_hookwrapper
+return result.get_result()
+^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_result.py", line 103, in get_result
+raise exc.with_traceback(tb)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 38, in run_old_style_hookwrapper
+res = yield
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 139, in \_multicall
+teardown.throw(exception)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 53, in run_old_style_hookwrapper
+return result.get_result()
+^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_result.py", line 103, in get_result
+raise exc.with_traceback(tb)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 38, in run_old_style_hookwrapper
+res = yield
+^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 121, in \_multicall
+res = hook_impl.function(\*args)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/python.py", line 156, in pytest_pyfunc_call
+result = testfunction(\*\*testargs)
+^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Users/adam/Developer/vcs/github.twardoch/pub/imgcolorshine/tests/test_performance.py", line 107, in test_performance_comparison
+\_ = color.convert("oklab")
+^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/coloraide/color.py", line 627, in convert
+this = self if in_place else self.clone()
+^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/coloraide/color.py", line 603, in clone
+return self.new(self.space(), self[:-1], self[-1])
+\~~\~~^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/coloraide/color.py", line 205, in __getitem__
+def __getitem__(self, i: str | int | slice) -> float | Vector:
 
 KeyboardInterrupt
 
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pytest/__main__.py", line 9, in <module>
-    raise SystemExit(pytest.console_main())
-                     ^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/config/__init__.py", line 201, in console_main
-    code = main()
-           ^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/config/__init__.py", line 175, in main
-    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512, in __call__
-    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120, in _hookexec
-    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 167, in _multicall
-    raise exception
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121, in _multicall
-    res = hook_impl.function(*args)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/main.py", line 336, in pytest_cmdline_main
-    return wrap_session(config, _main)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/main.py", line 303, in wrap_session
-    config.hook.pytest_keyboard_interrupt(excinfo=excinfo)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_hooks.py", line 512, in __call__
-    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_manager.py", line 120, in _hookexec
-    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 167, in _multicall
-    raise exception
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/_callers.py", line 121, in _multicall
-    res = hook_impl.function(*args)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/terminal.py", line 970, in pytest_keyboard_interrupt
-    self._keyboardinterrupt_memo = excinfo.getrepr(funcargs=True)
-                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/_code/code.py", line 766, in getrepr
-    return fmt.repr_excinfo(self)
-           ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/_code/code.py", line 1202, in repr_excinfo
-    reprtraceback = self.repr_traceback(excinfo_)
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/_code/code.py", line 1135, in repr_traceback
-    self.repr_traceback_entry(entry, excinfo if last == entry else None)
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/_code/code.py", line 1065, in repr_traceback_entry
-    source = self._getentrysource(entry)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/_code/code.py", line 903, in _getentrysource
-    source = entry.getsource(self.astcache)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/_code/code.py", line 300, in getsource
-    astnode, _, end = getstatementrange_ast(
-                      ^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/_pytest/_code/source.py", line 191, in getstatementrange_ast
-    astnode = ast.parse(content, "source", "exec")
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ast.py", line 52, in parse
-    return compile(source, filename, mode, flags,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "<frozen runpy>", line 198, in \_run_module_as_main
+File "<frozen runpy>", line 88, in \_run_code
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pytest/__main__.py", line 9, in <module>
+raise SystemExit(pytest.console_main())
+^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/config/__init__.py", line 201, in console_main
+code = main()
+^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/config/__init__.py", line 175, in main
+ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_hooks.py", line 512, in __call__
+return self.\_hookexec(self.name, self.\_hookimpls.copy(), kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_manager.py", line 120, in \_hookexec
+return self.\_inner_hookexec(hook_name, methods, kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 167, in \_multicall
+raise exception
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 121, in \_multicall
+res = hook_impl.function(\*args)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/main.py", line 336, in pytest_cmdline_main
+return wrap_session(config, \_main)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/main.py", line 303, in wrap_session
+config.hook.pytest_keyboard_interrupt(excinfo=excinfo)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_hooks.py", line 512, in __call__
+return self.\_hookexec(self.name, self.\_hookimpls.copy(), kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_manager.py", line 120, in \_hookexec
+return self.\_inner_hookexec(hook_name, methods, kwargs, firstresult)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 167, in \_multicall
+raise exception
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pluggy/\_callers.py", line 121, in \_multicall
+res = hook_impl.function(\*args)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/terminal.py", line 970, in pytest_keyboard_interrupt
+self.\_keyboardinterrupt_memo = excinfo.getrepr(funcargs=True)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/\_code/code.py", line 766, in getrepr
+return fmt.repr_excinfo(self)
+^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/_code/code.py", line 1202, in repr_excinfo
+reprtraceback = self.repr_traceback(excinfo_)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/\_code/code.py", line 1135, in repr_traceback
+self.repr_traceback_entry(entry, excinfo if last == entry else None)
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/\_code/code.py", line 1065, in repr_traceback_entry
+source = self.\_getentrysource(entry)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/\_code/code.py", line 903, in \_getentrysource
+source = entry.getsource(self.astcache)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/\_code/code.py", line 300, in getsource
+astnode, \_, end = getstatementrange_ast(
+^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/\_pytest/\_code/source.py", line 191, in getstatementrange_ast
+astnode = ast.parse(content, "source", "exec")
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ast.py", line 52, in parse
+return compile(source, filename, mode, flags,
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 KeyboardInterrupt
 
+—— after `tests/test_package.py::test_version` the test running got stuck. Why? Fix it.
 
-
-—— after `tests/test_package.py::test_version` the test running got stuck. Why? Fix it. 
-
----
+______________________________________________________________________
 
 _**Assistant**_
 
-
-
----
+______________________________________________________________________
 
 I can see several test failures and performance issues. Let me analyze the problems and fix them systematically.
 
----
+______________________________________________________________________
 
 Read file: tests/test_correctness.py
 
----
+______________________________________________________________________
 
 Read file: tests/test_optimizations.py
 
----
+______________________________________________________________________
 
 Read file: src/imgcolorshine/trans_numba.py
 
----
+______________________________________________________________________
 
 Read file: tests/test_performance.py
 
----
+______________________________________________________________________
 
 Now let me identify the core issues:
 
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "srgb_to_oklab_batch" • **1** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/imgcolorshine/tests/test_correctness.py` | L81 | `oklab = trans_numba.srgb_to_oklab_batch(image)` |
+
+| File                                                                                           | Line | Match                                            |
+| ---------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------ |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/imgcolorshine/tests/test_correctness.py` | L81  | `oklab = trans_numba.srgb_to_oklab_batch(image)` |
 
 </details>
 
----
+______________________________________________________________________
 
 <details>
             <summary>Grep search for "oklab_to_srgb_batch" • **1** files</summary>
-        
-| File | Line | Match |
-|------|------|-------|
-| `file:///Users/adam/Developer/vcs/github.twardoch/pub/imgcolorshine/tests/test_correctness.py` | L82 | `rgb_back = trans_numba.oklab_to_srgb_batch(oklab)` |
+
+| File                                                                                           | Line | Match                                               |
+| ---------------------------------------------------------------------------------------------- | ---- | --------------------------------------------------- |
+| `file:///Users/adam/Developer/vcs/github.twardoch/pub/imgcolorshine/tests/test_correctness.py` | L82  | `rgb_back = trans_numba.oklab_to_srgb_batch(oklab)` |
 
 </details>
 
----
+______________________________________________________________________
 
 Now I understand the issues. Let me create a systematic plan to fix them:
 
 ## PLAN
 
 ### Issues Identified:
+
 1. **Missing batch functions**: The test expects `srgb_to_oklab_batch` and `oklab_to_srgb_batch` but the actual functions are named `batch_srgb_to_oklab` and `batch_oklab_to_srgb`
-2. **Test expectations**: The optimization tests expect `None` but are returning arrays - they should be failing assertions rather than returning values
-3. **Performance test hanging**: The ColorAide performance test with nested loops is extremely slow and likely causing the hang
+1. **Test expectations**: The optimization tests expect `None` but are returning arrays - they should be failing assertions rather than returning values
+1. **Performance test hanging**: The ColorAide performance test with nested loops is extremely slow and likely causing the hang
 
 ### Fixes Needed:
-1. **Add function aliases** in `trans_numba.py` for backward compatibility 
-2. **Fix test expectations** in optimization tests
-3. **Optimize performance test** to avoid infinite-seeming loops
-4. **Add proper assertions** instead of returning values
+
+1. **Add function aliases** in `trans_numba.py` for backward compatibility
+1. **Fix test expectations** in optimization tests
+1. **Optimize performance test** to avoid infinite-seeming loops
+1. **Add proper assertions** instead of returning values
 
 Let me implement these fixes:
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Read file: src/imgcolorshine/trans_numba.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 ```diff
   
@@ -409,75 +403,55 @@ Read file: src/imgcolorshine/trans_numba.py
   
 ```
 
----
+______________________________________________________________________
 
 Now let's fix the optimization tests that are returning arrays instead of asserting:
 
----
+______________________________________________________________________
 
 Read file: tests/test_optimizations.py
 
----
+______________________________________________________________________
 
 Read file: tests/test_optimizations.py
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 I can see the issue now. The tests are returning arrays when pytest expects `None` (or no explicit return). Let me fix the test functions to not return values:
 
----
+______________________________________________________________________
 
+______________________________________________________________________
 
+______________________________________________________________________
 
----
+______________________________________________________________________
 
+______________________________________________________________________
 
-
----
-
-
-
----
-
-
-
----
-
-
-
----
+______________________________________________________________________
 
 Now let me fix the performance test that's causing the hang. The problem is that the nested loops with ColorAide are extremely slow:
 
----
+______________________________________________________________________
 
+______________________________________________________________________
 
-
----
-
-
-
----
+______________________________________________________________________
 
 Let me also need to fix the test_optimizations.py main section that is still calling the functions that return values:
 
----
+______________________________________________________________________
 
+______________________________________________________________________
 
-
----
-
-
-
----
+______________________________________________________________________
 
 Now let's test our fixes by running the tests:
 
----
+______________________________________________________________________
 
 ```bash
 cd /Users/adam/Developer/vcs/github.twardoch/pub/imgcolorshine && python -m pytest tests/test_correctness.py::test_batch_conversion -v
@@ -560,15 +534,13 @@ Results (16.17s):
 
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Great! The batch conversion test is now passing. Let's test the optimization tests:
 
----
+______________________________________________________________________
 
 ```bash
 python -m pytest tests/test_optimizations.py::test_hierarchical_processing -v
@@ -651,15 +623,13 @@ Results (18.20s):
 
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Perfect! Now let's test the performance test to see if we fixed the hanging issue:
 
----
+______________________________________________________________________
 
 ```bash
 python -m pytest tests/test_performance.py::test_performance_comparison -v --tb=short
@@ -742,15 +712,13 @@ Results (3.64s):
 
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Excellent! The performance test now runs much faster (1.76s vs the previous infinite hang). Now let's run all the previously failing tests to confirm they're fixed:
 
----
+______________________________________________________________________
 
 ```bash
 python -m pytest tests/test_correctness.py::test_batch_conversion tests/test_optimizations.py::test_hierarchical_processing tests/test_optimizations.py::test_spatial_acceleration tests/test_optimizations.py::test_combined_optimizations -v
@@ -846,15 +814,13 @@ Results (14.94s):
 
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Perfect! All previously failing tests are now passing. Let's run a broader test suite to ensure we haven't broken anything else:
 
----
+______________________________________________________________________
 
 ```bash
 python -m pytest --tb=short -x
@@ -978,22 +944,22 @@ Results (17.93s):
 
 ```
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Excellent! All tests are now passing. Let me create a summary of the issues fixed:
 
 ## Summary of Fixes Applied
 
 ### 1. **Missing Function Aliases** - Fixed `test_batch_conversion`
+
 **Issue**: `AttributeError: module 'imgcolorshine.trans_numba' has no attribute 'srgb_to_oklab_batch'`
 
 **Root Cause**: The test was calling `srgb_to_oklab_batch` and `oklab_to_srgb_batch` but the actual functions were named `batch_srgb_to_oklab` and `batch_oklab_to_srgb`.
 
 **Fix**: Added backward compatibility aliases in `src/imgcolorshine/trans_numba.py`:
+
 ```python
 # Aliases for backward compatibility with tests
 srgb_to_oklab_batch = batch_srgb_to_oklab
@@ -1001,6 +967,7 @@ oklab_to_srgb_batch = batch_oklab_to_srgb
 ```
 
 ### 2. **Test Function Return Values** - Fixed `test_hierarchical_processing`, `test_spatial_acceleration`, `test_combined_optimizations`
+
 **Issue**: `Failed: Expected None, but test returned array(...)`
 
 **Root Cause**: The test functions were returning numpy arrays instead of `None`. Pytest expects test functions to return `None` (or no explicit return).
@@ -1008,11 +975,13 @@ oklab_to_srgb_batch = batch_oklab_to_srgb
 **Fix**: Removed `return result` statements from all three test functions in `tests/test_optimizations.py` and updated the main section to not assign return values.
 
 ### 3. **Performance Test Hanging** - Fixed infinite loop after `test_version`
+
 **Issue**: The test suite was getting stuck on `test_performance_comparison` due to extremely slow nested loops.
 
 **Root Cause**: The ColorAide performance test had nested loops (`for y in range(height): for x in range(width)`) that were processing every pixel individually with ColorAide, creating O(width×height) complexity.
 
 **Fix**: Modified the ColorAide timing in `tests/test_performance.py` to:
+
 - Limit iterations to prevent hanging
 - Use a representative sample instead of processing every pixel
 - Scale the timing estimate appropriately
@@ -1020,42 +989,43 @@ oklab_to_srgb_batch = batch_oklab_to_srgb
 ### Results
 
 **Before fixes:**
+
 - 4 failing tests
 - Tests taking 6-15 seconds each
 - Test suite hanging after `test_version`
 
 **After fixes:**
+
 - All 16 tests passing ✅
 - Reasonable test execution times
 - Total test suite completion in ~18 seconds
 - No hanging or infinite loops
 
 The core issues were:
+
 1. **API inconsistency** between test expectations and actual function names
-2. **Test structure** issues with return values
-3. **Performance** problems with inefficient test algorithms
+1. **Test structure** issues with return values
+1. **Performance** problems with inefficient test algorithms
 
 All fixes maintain the existing functionality while ensuring tests run efficiently and correctly.
 
 *Context improved by Giga AI*
 
----
+______________________________________________________________________
 
 _**User**_
 
 Run `./cleanup.py`, fix issues, re-run, fix more etc.
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
-
-
----
+______________________________________________________________________
 
 I'll run the cleanup script and fix any issues it identifies, then iterate until everything is clean.
 
----
+______________________________________________________________________
 
 ```bash
 ./cleanup.py
@@ -1067,59 +1037,59 @@ zsh: no such file or directory: ./cleanup.py
 adam@Hamlet imgcolorshine %
 ```
 
----
+______________________________________________________________________
 
 Let me check what cleanup scripts are available:
 
----
+______________________________________________________________________
 
 <details>
             <summary>Listed current directory • **34** results</summary>
-        
-| Name |
-|-------|
-| 📁 `.git` |
-| 📄 `.coverage` |
-| 📁 `.mypy_cache` |
-| 📄 `llms.txt` |
-| 📁 `dist` |
-| 📄 `cleanup.sh` |
-| 📄 `pyproject.toml` |
-| 📁 `.venv` |
-| 📄 `PLAN.md` |
-| 📄 `TODO.md` |
-| 📁 `.idea` |
-| 📁 `.benchmarks` |
-| 📁 `tests` |
-| 📁 `docs` |
-| 📄 `README.md` |
-| 📄 `CLAUDE.md` |
-| 📄 `AGENT.md` |
-| 📄 `CHANGELOG.md` |
-| 📄 `.cursorrules` |
-| 📁 `testdata` |
-| 📁 `.pytest_cache` |
-| 📁 `.ruff_cache` |
-| 📄 `.DS_Store` |
-| 📁 `src` |
-| 📁 `.cursor` |
-| 📁 `.giga` |
-| 📄 `pyrightconfig.json` |
-| 📁 `.specstory` |
-| 📄 `.cursorindexingignore` |
-| 📄 `package.toml` |
-| 📁 `.github` |
+
+| Name                         |
+| ---------------------------- |
+| 📁 `.git`                    |
+| 📄 `.coverage`               |
+| 📁 `.mypy_cache`             |
+| 📄 `llms.txt`                |
+| 📁 `dist`                    |
+| 📄 `cleanup.sh`              |
+| 📄 `pyproject.toml`          |
+| 📁 `.venv`                   |
+| 📄 `PLAN.md`                 |
+| 📄 `TODO.md`                 |
+| 📁 `.idea`                   |
+| 📁 `.benchmarks`             |
+| 📁 `tests`                   |
+| 📁 `docs`                    |
+| 📄 `README.md`               |
+| 📄 `CLAUDE.md`               |
+| 📄 `AGENT.md`                |
+| 📄 `CHANGELOG.md`            |
+| 📄 `.cursorrules`            |
+| 📁 `testdata`                |
+| 📁 `.pytest_cache`           |
+| 📁 `.ruff_cache`             |
+| 📄 `.DS_Store`               |
+| 📁 `src`                     |
+| 📁 `.cursor`                 |
+| 📁 `.giga`                   |
+| 📄 `pyrightconfig.json`      |
+| 📁 `.specstory`              |
+| 📄 `.cursorindexingignore`   |
+| 📄 `package.toml`            |
+| 📁 `.github`                 |
 | 📄 `.pre-commit-config.yaml` |
-| 📄 `LICENSE` |
-| 📄 `.gitignore` |
+| 📄 `LICENSE`                 |
+| 📄 `.gitignore`              |
 
 </details>
 
----
+______________________________________________________________________
 
 I see there's a `cleanup.sh` script. Let me run that:
 
----
+______________________________________________________________________
 
 ```bash
 ./cleanup.sh
@@ -1132,9 +1102,6 @@ uv build
 Building source distribution...
 ```
 
----
+______________________________________________________________________
 
-
-
----
-
+______________________________________________________________________

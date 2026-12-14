@@ -11,7 +11,7 @@ imgcolorshine uses a unique "color attractor" approach inspired by physics. Inst
 Think of color attractors like gravitational fields:
 
 - **Attractor Color:** The "planet" that exerts gravitational pull
-- **Tolerance:** The radius of the gravitational field  
+- **Tolerance:** The radius of the gravitational field
 - **Strength:** The intensity of the gravitational force
 - **Image Colors:** The "objects" being pulled through color space
 
@@ -20,9 +20,9 @@ This results in smooth, gradual transitions rather than harsh replacements.
 ### Why This Approach Works
 
 1. **Natural Transitions:** Colors smoothly blend rather than abruptly change
-2. **Preserves Relationships:** Color harmony is maintained
-3. **Adaptive to Content:** Works differently on each image's unique palette
-4. **Intuitive Control:** Parameters behave predictably
+1. **Preserves Relationships:** Color harmony is maintained
+1. **Adaptive to Content:** Works differently on each image's unique palette
+1. **Intuitive Control:** Parameters behave predictably
 
 ## Deep Dive: Tolerance Parameter
 
@@ -41,44 +41,32 @@ graph LR
 #### Step-by-Step Process
 
 1. **Distance Calculation:** Every pixel's perceptual distance to the attractor is calculated in OKLCH space
-2. **Sorting:** All distances are sorted from closest to furthest
-3. **Percentile Selection:** The tolerance percentage determines the cutoff
-4. **Transformation:** Only pixels within this threshold are affected
+1. **Sorting:** All distances are sorted from closest to furthest
+1. **Percentile Selection:** The tolerance percentage determines the cutoff
+1. **Transformation:** Only pixels within this threshold are affected
 
 ### Tolerance Examples
 
 Let's examine how tolerance affects the same blue attractor on different images:
 
 === "Colorful Image"
-    ```bash
-    # Vibrant image with many colors
-    imgcolorshine shine colorful.jpg "blue;30;70"
-    # Only pixels already close to blue are affected
-    ```
+`bash     # Vibrant image with many colors     imgcolorshine shine colorful.jpg "blue;30;70"     # Only pixels already close to blue are affected     `
 
 === "Monochrome Image"
-    ```bash
-    # Black and white image  
-    imgcolorshine shine bw.jpg "blue;30;70"
-    # 30% of pixels closest to blue (even if far) are affected
-    ```
+`bash     # Black and white image       imgcolorshine shine bw.jpg "blue;30;70"     # 30% of pixels closest to blue (even if far) are affected     `
 
 === "Blue-Heavy Image"
-    ```bash
-    # Image with lots of blue tones
-    imgcolorshine shine sky.jpg "blue;30;70"
-    # Many similar pixels, tight selection
-    ```
+`bash     # Image with lots of blue tones     imgcolorshine shine sky.jpg "blue;30;70"     # Many similar pixels, tight selection     `
 
 ### Tolerance Guidelines
 
-| Tolerance Range | Effect | Best Use Cases |
-|-----------------|--------|----------------|
-| **5-20** | Very selective, only near-exact matches | Fine-tuning specific colors |
-| **25-45** | Moderate selection, similar tones | Targeted color correction |
-| **50-70** | Balanced influence, natural look | General color grading |
-| **75-90** | Broad influence, dramatic changes | Artistic effects |
-| **95-100** | Nearly all pixels affected | Extreme stylization |
+| Tolerance Range | Effect                                  | Best Use Cases              |
+| --------------- | --------------------------------------- | --------------------------- |
+| **5-20**        | Very selective, only near-exact matches | Fine-tuning specific colors |
+| **25-45**       | Moderate selection, similar tones       | Targeted color correction   |
+| **50-70**       | Balanced influence, natural look        | General color grading       |
+| **75-90**       | Broad influence, dramatic changes       | Artistic effects            |
+| **95-100**      | Nearly all pixels affected              | Extreme stylization         |
 
 ## Deep Dive: Strength Parameter
 
@@ -87,6 +75,7 @@ Strength controls the intensity of the color pull, with different behaviors in d
 ### Strength Ranges
 
 #### Normal Range (0-100)
+
 Standard falloff behavior where closer pixels are pulled harder:
 
 ```bash
@@ -101,6 +90,7 @@ imgcolorshine shine photo.jpg "orange;50;100"
 ```
 
 #### Extended Range (101-200)
+
 Progressively flattens the falloff curve for more uniform effects:
 
 ```bash
@@ -137,38 +127,27 @@ imgcolorshine shine image.jpg "oklch(70% 0.15 30);50;70"
 ```
 
 **OKLCH Components:**
+
 - **L (Lightness):** 0-100%, perceptual brightness
-- **C (Chroma):** 0-0.4+, colorfulness/saturation  
+- **C (Chroma):** 0-0.4+, colorfulness/saturation
 - **H (Hue):** 0-360°, color angle (0=red, 120=green, 240=blue)
 
 ### Working with Different Formats
 
 === "Named Colors"
-    ```bash
-    # Simple and intuitive
-    imgcolorshine shine image.jpg "coral;50;70"
-    imgcolorshine shine image.jpg "steelblue;60;80"
-    ```
-    **Pros:** Easy to remember, descriptive
-    **Cons:** Limited selection, imprecise
+`bash     # Simple and intuitive     imgcolorshine shine image.jpg "coral;50;70"     imgcolorshine shine image.jpg "steelblue;60;80"     `
+**Pros:** Easy to remember, descriptive
+**Cons:** Limited selection, imprecise
 
 === "Hex Colors"
-    ```bash
-    # Precise RGB values
-    imgcolorshine shine image.jpg "#ff6b47;50;70"
-    imgcolorshine shine image.jpg "#4682b4;60;80"
-    ```
-    **Pros:** Precise, widely used
-    **Cons:** Not perceptually uniform
+`bash     # Precise RGB values     imgcolorshine shine image.jpg "#ff6b47;50;70"     imgcolorshine shine image.jpg "#4682b4;60;80"     `
+**Pros:** Precise, widely used
+**Cons:** Not perceptually uniform
 
 === "HSL Colors"
-    ```bash
-    # Intuitive for traditional color work
-    imgcolorshine shine image.jpg "hsl(15, 100%, 65%);50;70"
-    imgcolorshine shine image.jpg "hsl(207, 44%, 49%);60;80"
-    ```
-    **Pros:** Familiar to designers
-    **Cons:** Not perceptually uniform
+`bash     # Intuitive for traditional color work     imgcolorshine shine image.jpg "hsl(15, 100%, 65%);50;70"     imgcolorshine shine image.jpg "hsl(207, 44%, 49%);60;80"     `
+**Pros:** Familiar to designers
+**Cons:** Not perceptually uniform
 
 ## Channel Control Fundamentals
 
@@ -177,7 +156,9 @@ imgcolorshine allows independent control over Lightness (L), Chroma (C), and Hue
 ### Understanding the Channels
 
 #### Lightness (L)
+
 Perceptual brightness of the color:
+
 ```bash
 # Only affect brightness, preserve color
 imgcolorshine shine dark_image.jpg "white;70;60" \
@@ -185,7 +166,9 @@ imgcolorshine shine dark_image.jpg "white;70;60" \
 ```
 
 #### Chroma (C) / Saturation
+
 Colorfulness or intensity:
+
 ```bash
 # Only affect saturation, preserve hue and lightness
 imgcolorshine shine dull_image.jpg "red;60;80" \
@@ -193,7 +176,9 @@ imgcolorshine shine dull_image.jpg "red;60;80" \
 ```
 
 #### Hue (H)
+
 The actual color (red, blue, green, etc.):
+
 ```bash
 # Only shift colors, preserve brightness and saturation
 imgcolorshine shine image.jpg "blue;50;70" \
@@ -203,25 +188,13 @@ imgcolorshine shine image.jpg "blue;50;70" \
 ### Channel Combination Strategies
 
 === "Warm/Cool Adjustment"
-    ```bash
-    # Shift hue toward warm without changing exposure
-    imgcolorshine shine photo.jpg "orange;60;50" \
-      --luminance=False --saturation=False
-    ```
+`bash     # Shift hue toward warm without changing exposure     imgcolorshine shine photo.jpg "orange;60;50" \       --luminance=False --saturation=False     `
 
 === "Exposure Correction"
-    ```bash
-    # Brighten shadows without color shift
-    imgcolorshine shine underexposed.jpg "white;80;60" \
-      --saturation=False --hue=False
-    ```
+`bash     # Brighten shadows without color shift     imgcolorshine shine underexposed.jpg "white;80;60" \       --saturation=False --hue=False     `
 
 === "Saturation Boost"
-    ```bash
-    # Enhance vibrancy without hue/exposure changes
-    imgcolorshine shine flat_image.jpg "red;70;80" \
-      --luminance=False --hue=False
-    ```
+`bash     # Enhance vibrancy without hue/exposure changes     imgcolorshine shine flat_image.jpg "red;70;80" \       --luminance=False --hue=False     `
 
 ## Multiple Attractor Fundamentals
 
@@ -230,6 +203,7 @@ When using multiple attractors, imgcolorshine blends their influences using weig
 ### Blending Behavior
 
 The transformation for each pixel is:
+
 ```
 Final_Color = (W₀ × Original) + (W₁ × Attractor₁) + (W₂ × Attractor₂) + ...
 ```
@@ -239,6 +213,7 @@ Where weights are normalized to sum to 1.0.
 ### Strategic Attractor Placement
 
 #### Complementary Colors
+
 ```bash
 # Teal/orange cinematic look
 imgcolorshine shine image.jpg \
@@ -247,6 +222,7 @@ imgcolorshine shine image.jpg \
 ```
 
 #### Highlight/Shadow Split
+
 ```bash
 # Cool shadows, warm highlights
 imgcolorshine shine image.jpg \
@@ -255,6 +231,7 @@ imgcolorshine shine image.jpg \
 ```
 
 #### Color Grading Zones
+
 ```bash
 # Three-way color correction
 imgcolorshine shine image.jpg \
@@ -332,6 +309,7 @@ imgcolorshine shine photo.jpg "red;45;65" \
 ### Quality Preservation
 
 imgcolorshine preserves image quality:
+
 - No additional compression artifacts
 - Full bit depth maintained
 - Original resolution preserved
@@ -342,6 +320,7 @@ imgcolorshine preserves image quality:
 ### Common Parameter Mistakes
 
 #### Invalid Color Values
+
 ```bash
 # ❌ Will fail
 imgcolorshine shine image.jpg "not-a-color;50;70"
@@ -351,6 +330,7 @@ imgcolorshine shine image.jpg "forestgreen;50;70"
 ```
 
 #### Out-of-Range Values
+
 ```bash
 # ❌ Invalid ranges
 imgcolorshine shine image.jpg "red;150;70"  # tolerance > 100
@@ -365,9 +345,9 @@ imgcolorshine shine image.jpg "red;50;70"  # tolerance: 0-100, strength: 0-200
 If results are unexpected:
 
 1. **Check original:** Ensure input image is correct
-2. **Simplify:** Try single attractor with moderate values
-3. **Isolate:** Test each channel separately
-4. **Verbose mode:** Add `--verbose=True` for diagnostics
+1. **Simplify:** Try single attractor with moderate values
+1. **Isolate:** Test each channel separately
+1. **Verbose mode:** Add `--verbose=True` for diagnostics
 
 ## Advanced Parameter Relationships
 
@@ -375,16 +355,17 @@ If results are unexpected:
 
 Different combinations create different effects:
 
-| Tolerance | Strength | Effect |
-|-----------|----------|--------|
-| Low + Low | Subtle spot corrections |
-| Low + High | Precise dramatic changes |
-| High + Low | Gentle overall shifts |
-| High + High | Strong stylization |
+| Tolerance   | Strength                 | Effect |
+| ----------- | ------------------------ | ------ |
+| Low + Low   | Subtle spot corrections  |        |
+| Low + High  | Precise dramatic changes |        |
+| High + Low  | Gentle overall shifts    |        |
+| High + High | Strong stylization       |        |
 
 ### Multi-Attractor Balance
 
 When using multiple attractors:
+
 - **Equal strength:** Balanced blending
 - **Varied strength:** Dominant/accent relationship
 - **Overlapping tolerance:** Smooth transitions
@@ -395,8 +376,8 @@ When using multiple attractors:
 With these fundamentals mastered, you're ready for:
 
 1. **[Understanding Attractors](understanding-attractors.md)** - The physics and math behind the model
-2. **[Advanced Features](advanced-features.md)** - Complex techniques and workflows
-3. **[Color Science](color-science.md)** - The perceptual color theory
+1. **[Advanced Features](advanced-features.md)** - Complex techniques and workflows
+1. **[Color Science](color-science.md)** - The perceptual color theory
 
 !!! tip "Practice Recommendation"
-    Try the same transformation on 5-10 different images to understand how the adaptive tolerance system responds to various color palettes.
+Try the same transformation on 5-10 different images to understand how the adaptive tolerance system responds to various color palettes.

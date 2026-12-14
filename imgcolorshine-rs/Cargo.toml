@@ -18,23 +18,35 @@ path = "src/main.rs"
 
 [dependencies]
 # Core image processing
-image = { version = "0.24.7", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp", "ico", "tiff", "tga", "pnm", "dds", "farbfeld"] }
+image = { version = "0.24.7", default-features = false, features = [
+  "jpeg",
+  "png",
+  "gif",
+  "webp",
+  "bmp",
+  "ico",
+  "tiff",
+  "tga",
+  "pnm",
+  "dds",
+  "farbfeld",
+] }
 imageproc = { version = "0.24", optional = true }
 
 # Color space operations (CRITICAL - OKLCH support)
 palette = { version = "0.7", features = ["std", "serde"] }
 
 # Performance
-rayon = { version = "1.8", optional = true }          # Parallelism
-wide = { version = "0.7", optional = true }           # SIMD operations
-ndarray = "0.15"       # Numerical arrays
+rayon = { version = "1.8", optional = true } # Parallelism
+wide = { version = "0.7", optional = true }  # SIMD operations
+ndarray = "0.15"                             # Numerical arrays
 
 # CLI
 clap = { version = "4.5", features = ["derive", "env"] }
 
 # Error handling
-anyhow = "1.0"         # Application errors
-thiserror = "1.0"      # Library errors
+anyhow = "1.0"    # Application errors
+thiserror = "1.0" # Library errors
 
 # Logging
 log = "0.4"
@@ -81,4 +93,3 @@ strip = false
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
-

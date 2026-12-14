@@ -7,6 +7,7 @@ Develop an ultrafast Rust port of the `imgcolorshine` Python tool, leveraging Ru
 ## Technical Architecture Goals
 
 ### Core Performance Targets
+
 - **10-100x faster** than Python implementation for typical workloads
 - **Memory efficiency**: Zero-copy operations where possible
 - **Parallelism**: Multi-threaded processing using Rayon
@@ -15,6 +16,7 @@ Develop an ultrafast Rust port of the `imgcolorshine` Python tool, leveraging Ru
 - **Cross-platform**: Windows, macOS, Linux support
 
 ### Design Principles
+
 - **Safety first**: Leverage Rust's memory safety guarantees
 - **Zero-cost abstractions**: High-level APIs with C-like performance
 - **Modular architecture**: Clear separation of concerns
@@ -24,6 +26,7 @@ Develop an ultrafast Rust port of the `imgcolorshine` Python tool, leveraging Ru
 ## Phase 1: Foundation & Core Color Engine (Priority: High)
 
 ### 1.1 Project Setup and Dependencies
+
 - [ ] Initialize Cargo project with workspace configuration
 - [ ] Configure development dependencies (criterion, flamegraph)
 - [ ] Set up CI/CD pipeline (GitHub Actions)
@@ -31,6 +34,7 @@ Develop an ultrafast Rust port of the `imgcolorshine` Python tool, leveraging Ru
 - [ ] Configure cross-compilation targets
 
 **Key Crates:**
+
 ```toml
 [dependencies]
 # Core image processing
@@ -57,6 +61,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
 ```
 
 ### 1.2 Color Space Engine Implementation
+
 - [ ] **OKLCH/Oklab color space conversions** (matches Python `trans_numba.py`)
   - [ ] sRGB ↔ Linear RGB conversions with gamma correction
   - [ ] Linear RGB ↔ CIE XYZ transformations
@@ -71,6 +76,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
   - [ ] Professional color reproduction
 
 ### 1.3 Core Transformation Algorithms
+
 - [ ] **Distance calculation engine** (Oklab ΔE calculations)
   - [ ] Vectorized Euclidean distance in Oklab space
   - [ ] SIMD-optimized distance computations using `wide`
@@ -88,6 +94,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
 ## Phase 2: High-Performance Image Processing Pipeline (Priority: High)
 
 ### 2.1 Image I/O and Memory Management
+
 - [ ] **Efficient image loading** using `image` crate
   - [ ] Support for JPEG, PNG, WebP, TIFF formats
   - [ ] Memory-mapped file I/O for large images
@@ -98,6 +105,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
   - [ ] Streaming processing for memory-constrained environments
 
 ### 2.2 Parallel Processing Architecture
+
 - [ ] **Thread-level parallelism** using Rayon
   - [ ] Parallel tile processing with work-stealing scheduler
   - [ ] Load-balanced pixel-level operations
@@ -108,6 +116,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
   - [ ] Parallel channel transformations
 
 ### 2.3 Core Two-Pass Algorithm Implementation
+
 - [ ] **Pass 1: Distance analysis and tolerance calculation**
   - [ ] Parallel computation of per-pixel distances to all attractors
   - [ ] Efficient percentile calculation using order statistics
@@ -121,6 +130,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
 ## Phase 3: Advanced Performance Optimizations (Priority: Medium)
 
 ### 3.1 GPU Acceleration (Optional but High-Impact)
+
 - [ ] **WGPU compute shader implementation**
   - [ ] Port core algorithms to WGSL compute shaders
   - [ ] GPU memory management and buffer optimization
@@ -131,6 +141,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
   - [ ] GPU memory pool management
 
 ### 3.2 Lookup Table (LUT) Acceleration
+
 - [ ] **3D LUT generation and caching**
   - [ ] Configurable LUT resolution (32³, 64³, 128³)
   - [ ] Trilinear interpolation for LUT queries
@@ -140,6 +151,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
   - [ ] Automatic LUT invalidation on parameter changes
 
 ### 3.3 Advanced Optimization Techniques
+
 - [ ] **Spatial acceleration structures**
   - [ ] K-d trees for nearest neighbor queries
   - [ ] Spatial hashing for locality optimization
@@ -153,6 +165,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
 ## Phase 4: CLI Interface and User Experience (Priority: Medium)
 
 ### 4.1 Command-Line Interface
+
 - [ ] **Exact Python CLI compatibility** using `clap` derive API
   - [ ] Matching argument names and behavior
   - [ ] Identical output file naming conventions
@@ -164,6 +177,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
   - [ ] Interactive parameter tuning mode
 
 ### 4.2 Error Handling and Validation
+
 - [ ] **Comprehensive input validation**
   - [ ] Image format validation
   - [ ] Color syntax validation
@@ -174,6 +188,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
   - [ ] Graceful degradation on errors
 
 ### 4.3 Logging and Diagnostics
+
 - [ ] **Structured logging** with multiple verbosity levels
 - [ ] **Performance metrics reporting**
   - [ ] Processing time breakdown
@@ -186,6 +201,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
 ## Phase 5: Testing, Validation, and Benchmarking (Priority: High)
 
 ### 5.1 Correctness Testing
+
 - [ ] **Unit tests for all core algorithms**
   - [ ] Color space conversion accuracy tests (ΔE < 0.01)
   - [ ] Percentile calculation validation
@@ -201,6 +217,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
   - [ ] Performance regression detection
 
 ### 5.2 Performance Benchmarking
+
 - [ ] **Comprehensive benchmark suite** using Criterion
   - [ ] Single vs multi-threaded performance
   - [ ] GPU vs CPU acceleration comparison
@@ -215,6 +232,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
   - [ ] Performance trending and alerting
 
 ### 5.3 Quality Assurance
+
 - [ ] **Property-based testing** using QuickCheck
   - [ ] Invariant testing for color transformations
   - [ ] Fuzz testing for edge cases
@@ -226,9 +244,10 @@ criterion = { version = "0.5", features = ["html_reports"] }
 ## Phase 6: Documentation and Distribution (Priority: Medium)
 
 ### 6.1 Documentation
+
 - [ ] **Comprehensive API documentation** using rustdoc
 - [ ] **User guide and tutorials**
-  - [ ] Migration guide from Python version  
+  - [ ] Migration guide from Python version
   - [ ] Performance tuning recommendations
   - [ ] Advanced usage examples
 - [ ] **Developer documentation**
@@ -237,6 +256,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
   - [ ] Performance optimization guide
 
 ### 6.2 Package Distribution
+
 - [ ] **Crates.io publication**
   - [ ] Semantic versioning strategy
   - [ ] Feature flag organization
@@ -247,6 +267,7 @@ criterion = { version = "0.5", features = ["html_reports"] }
   - [ ] Package manager integration (Homebrew, Chocolatey, etc.)
 
 ### 6.3 Integration and Ecosystem
+
 - [ ] **Library API design** for embedding in other applications
 - [ ] **FFI bindings** for Python/Node.js integration
 - [ ] **WebAssembly compilation** for browser usage
@@ -255,13 +276,15 @@ criterion = { version = "0.5", features = ["html_reports"] }
 ## Performance Expectations and Validation
 
 ### Target Performance Metrics
+
 - **Single-threaded**: 5-10x faster than Python implementation
-- **Multi-threaded**: 20-50x faster using all CPU cores  
+- **Multi-threaded**: 20-50x faster using all CPU cores
 - **GPU-accelerated**: 100-500x faster for large images
 - **Memory usage**: 50% less than Python equivalent
-- **Binary size**: <50MB statically linked executable
+- **Binary size**: \<50MB statically linked executable
 
 ### Validation Criteria
+
 - **Correctness**: Pixel-perfect output matching Python version
 - **Performance**: Meet or exceed target speedup metrics
 - **Stability**: Zero crashes in 1000+ hour stress testing
@@ -271,12 +294,14 @@ criterion = { version = "0.5", features = ["html_reports"] }
 ## Risk Assessment and Mitigation
 
 ### Technical Risks
+
 - **Color space conversion accuracy**: Mitigate with extensive mathematical validation
 - **Multi-threading correctness**: Mitigate with comprehensive concurrent testing
 - **GPU driver compatibility**: Mitigate with robust fallback mechanisms
 - **Performance regression**: Mitigate with continuous benchmarking
 
-### Resource Risks  
+### Resource Risks
+
 - **Development time underestimation**: Mitigate with iterative delivery and MVP approach
 - **Complexity management**: Mitigate with modular architecture and clear interfaces
 - **Testing coverage**: Mitigate with automated test generation and coverage tracking
@@ -284,9 +309,9 @@ criterion = { version = "0.5", features = ["html_reports"] }
 ## Success Metrics
 
 1. **Performance**: Achieve 10-100x speedup over Python implementation
-2. **Compatibility**: 100% CLI interface compatibility with Python version
-3. **Quality**: Zero correctness regressions compared to Python version
-4. **Adoption**: Positive community feedback and adoption metrics
-5. **Maintainability**: Clean, well-documented codebase suitable for long-term maintenance
+1. **Compatibility**: 100% CLI interface compatibility with Python version
+1. **Quality**: Zero correctness regressions compared to Python version
+1. **Adoption**: Positive community feedback and adoption metrics
+1. **Maintainability**: Clean, well-documented codebase suitable for long-term maintenance
 
 This plan provides a comprehensive roadmap for developing a high-performance Rust port of imgcolorshine that maintains full compatibility while delivering significant performance improvements through Rust's systems programming capabilities.

@@ -19,6 +19,7 @@ graph TD
 ```
 
 **Key Differences from Physics:**
+
 - Uses raised cosine falloff instead of inverse square
 - Distance measured in perceptually uniform OKLCH space
 - Tolerance creates adaptive field boundaries
@@ -27,9 +28,9 @@ graph TD
 ### Why This Model Works
 
 1. **Natural Transitions:** Mimics how we perceive color relationships
-2. **Preserves Harmony:** Maintains existing color relationships
-3. **Adaptive Behavior:** Responds to image content automatically
-4. **Intuitive Control:** Parameters behave predictably
+1. **Preserves Harmony:** Maintains existing color relationships
+1. **Adaptive Behavior:** Responds to image content automatically
+1. **Intuitive Control:** Parameters behave predictably
 
 ## The Two-Pass Algorithm
 
@@ -60,11 +61,13 @@ def calculate_tolerance_threshold(image_pixels, attractor_color, tolerance_perce
 #### Why Percentile-Based?
 
 Traditional radius-based approaches fail because:
+
 - Same radius affects different amounts of pixels in different images
 - No adaptation to image content
 - Unpredictable results across diverse images
 
 Percentile-based tolerance ensures:
+
 - Consistent relative influence across all images
 - Automatic adaptation to color palette
 - Predictable parameter behavior
@@ -122,16 +125,16 @@ The quality of color transformations depends heavily on accurate perceptual dist
 Traditional RGB color spaces fail for perceptual work:
 
 === "RGB Problems"
-    - Non-uniform perceptual distances
-    - Euclidean distance doesn't match visual perception
-    - Gamma-encoded, not linear
-    - Device-dependent
+\- Non-uniform perceptual distances
+\- Euclidean distance doesn't match visual perception
+\- Gamma-encoded, not linear
+\- Device-dependent
 
 === "OKLCH Advantages"
-    - Perceptually uniform
-    - Euclidean distance ≈ visual difference
-    - Linear color space
-    - Device-independent
+\- Perceptually uniform
+\- Euclidean distance ≈ visual difference
+\- Linear color space
+\- Device-independent
 
 ### Distance Calculation
 
@@ -142,6 +145,7 @@ In Oklab space, perceptual distance (ΔE) is simply:
 ```
 
 This means:
+
 - ΔE = 1.0 is a just-noticeable difference
 - ΔE = 5.0 is clearly visible
 - ΔE = 10.0+ is a large difference
@@ -182,30 +186,25 @@ falloff(d) = 0.5 × (cos(d × π) + 1.0)
 Where `d` is normalized distance (0 to 1).
 
 #### Properties:
+
 - **At d=0 (exact match):** falloff = 1.0 (full influence)
-- **At d=0.5 (halfway):** falloff = 0.5 (half influence)  
+- **At d=0.5 (halfway):** falloff = 0.5 (half influence)
 - **At d=1.0 (threshold):** falloff = 0.0 (no influence)
 - **Smooth curve:** No abrupt transitions
 
 ### Comparing Falloff Functions
 
 === "Linear Falloff"
-    ```
-    falloff(d) = 1.0 - d
-    ```
-    **Character:** Harsh, unnatural transitions
+`     falloff(d) = 1.0 - d     `
+**Character:** Harsh, unnatural transitions
 
 === "Quadratic Falloff"
-    ```
-    falloff(d) = (1.0 - d)²
-    ```
-    **Character:** Gentle near attractor, rapid dropoff
+`     falloff(d) = (1.0 - d)²     `
+**Character:** Gentle near attractor, rapid dropoff
 
 === "Raised Cosine (Used)"
-    ```
-    falloff(d) = 0.5 × (cos(d × π) + 1.0)
-    ```
-    **Character:** Smooth, natural transitions
+`     falloff(d) = 0.5 × (cos(d × π) + 1.0)     `
+**Character:** Smooth, natural transitions
 
 ### Extended Strength Mode
 
@@ -281,6 +280,7 @@ Understanding how tolerance adapts to different image types:
 ### High Dynamic Range Image
 
 Image with colors spread across the full spectrum:
+
 ```bash
 imgcolorshine shine hdr_landscape.jpg "blue;50;70"
 ```
@@ -292,6 +292,7 @@ imgcolorshine shine hdr_landscape.jpg "blue;50;70"
 ### Monochromatic Image
 
 Image with limited color palette:
+
 ```bash
 imgcolorshine shine sepia_portrait.jpg "blue;50;70" 
 ```
@@ -303,6 +304,7 @@ imgcolorshine shine sepia_portrait.jpg "blue;50;70"
 ### Saturated Commercial Image
 
 Image with vibrant, saturated colors:
+
 ```bash
 imgcolorshine shine advertisement.jpg "blue;50;70"
 ```
@@ -351,42 +353,43 @@ imgcolorshine shine sunset.jpg \
 ### Based on Image Characteristics
 
 === "High Contrast Images"
-    - Use lower tolerance (30-50)
-    - Distinct color regions
-    - Precise selection needed
+\- Use lower tolerance (30-50)
+\- Distinct color regions
+\- Precise selection needed
 
-=== "Low Contrast Images"  
-    - Use higher tolerance (60-80)
-    - Subtle color variations
-    - Broader influence desired
+=== "Low Contrast Images"\
+\- Use higher tolerance (60-80)
+\- Subtle color variations
+\- Broader influence desired
 
 === "Monochromatic Images"
-    - Use very high tolerance (70-90)
-    - Limited color palette
-    - Dramatic transformation possible
+\- Use very high tolerance (70-90)
+\- Limited color palette
+\- Dramatic transformation possible
 
 ### Based on Desired Effect
 
 === "Color Correction"
-    - Tolerance: 20-40
-    - Strength: 40-70
-    - Precise, natural adjustments
+\- Tolerance: 20-40
+\- Strength: 40-70
+\- Precise, natural adjustments
 
 === "Color Grading"
-    - Tolerance: 40-70
-    - Strength: 50-90
-    - Balanced artistic look
+\- Tolerance: 40-70
+\- Strength: 50-90
+\- Balanced artistic look
 
 === "Artistic Stylization"
-    - Tolerance: 60-90
-    - Strength: 80-150
-    - Dramatic transformation
+\- Tolerance: 60-90
+\- Strength: 80-150
+\- Dramatic transformation
 
 ## Mathematical Properties
 
 ### Commutative Property
 
 The order of attractors doesn't matter:
+
 ```bash
 # These produce identical results
 imgcolorshine shine image.jpg "red;50;70" "blue;60;80"
@@ -396,6 +399,7 @@ imgcolorshine shine image.jpg "blue;60;80" "red;50;70"
 ### Associative Blending
 
 Multiple attractors blend associatively:
+
 ```
 (A + B) + C = A + (B + C)
 ```
@@ -403,6 +407,7 @@ Multiple attractors blend associatively:
 ### Weight Conservation
 
 Total influence weights are normalized:
+
 ```
 Source_Weight + Attractor_Weight₁ + Attractor_Weight₂ + ... = 1.0
 ```
@@ -418,6 +423,7 @@ imgcolorshine shine image.jpg "blue;50;70" --verbose=True
 ```
 
 This reveals:
+
 - Calculated tolerance thresholds
 - Number of affected pixels
 - Processing timing
@@ -460,18 +466,23 @@ imgcolorshine shine test.jpg "blue;60;80" \
 ## Common Misconceptions
 
 ### ❌ "Tolerance is a fixed radius"
+
 Tolerance is adaptive and percentile-based, not a fixed distance.
 
 ### ❌ "Higher strength always means more dramatic"
+
 Higher strength can actually create more uniform, less natural effects.
 
 ### ❌ "RGB distance is good enough"
+
 RGB Euclidean distance doesn't match perceptual differences.
 
 ### ❌ "Order of attractors matters"
+
 Attractor blending is commutative - order doesn't affect results.
 
 ### ❌ "More attractors always mean better results"
+
 Too many attractors can create muddy, conflicting effects.
 
 ## Next Steps
@@ -479,8 +490,8 @@ Too many attractors can create muddy, conflicting effects.
 With deep attractor understanding:
 
 1. **[Advanced Features](advanced-features.md)** - Complex multi-attractor techniques
-2. **[Performance Optimization](performance-optimization.md)** - Speed up processing
-3. **[Color Science](color-science.md)** - Mathematical foundations
+1. **[Performance Optimization](performance-optimization.md)** - Speed up processing
+1. **[Color Science](color-science.md)** - Mathematical foundations
 
 !!! tip "Experimentation Tip"
-    Create a test image with distinct color patches (red, green, blue, etc.) and experiment with different attractor parameters to see the effects clearly.
+Create a test image with distinct color patches (red, green, blue, etc.) and experiment with different attractor parameters to see the effects clearly.

@@ -1,6 +1,7 @@
 # TODO List
 
 ## Completed Tasks ✅
+
 - [x] Fix all compilation warnings (unused imports, unused variables)
 - [x] Implement srgb_to_oklch conversion function
 - [x] Implement oklch_to_srgb conversion function
@@ -19,6 +20,7 @@
 - [x] Create PLAN.md
 
 ## Core Functionality (Medium Priority)
+
 - [ ] Implement gamut mapping algorithm
 - [ ] Add better error messages for invalid colors
 - [ ] Add progress reporting for large images
@@ -26,6 +28,7 @@
 - [ ] Add configuration file support
 
 ## Testing (High Priority)
+
 - [ ] Add unit tests for color conversions
 - [ ] Add unit tests for attractor creation
 - [ ] Add unit tests for transform operations
@@ -34,6 +37,7 @@
 - [ ] Create test images and expected outputs
 
 ## Performance Optimizations (Medium Priority)
+
 - [ ] Add SIMD implementations for color math
 - [ ] Optimize parallel processing with rayon
 - [ ] Create GPU acceleration module (optional feature)
@@ -42,6 +46,7 @@
 - [ ] Implement tile-based processing for very large images
 
 ## Documentation (Low Priority)
+
 - [x] Write README.md with usage examples
 - [ ] Add inline documentation for all public APIs
 - [ ] Create architecture documentation
@@ -50,6 +55,7 @@
 - [ ] Create example gallery with before/after images
 
 ## Release Preparation
+
 - [ ] Add CI/CD with GitHub Actions
 - [ ] Create release binaries for major platforms
 - [ ] Publish to crates.io
@@ -57,6 +63,7 @@
 - [ ] Write announcement blog post
 
 ## Future Enhancements
+
 - [ ] Add support for HDR images
 - [ ] Implement more falloff curve types
 - [ ] Add interactive mode with preview

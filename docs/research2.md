@@ -1,9 +1,8 @@
-
 # Task 2
 
-Analyze the proposals by Perplexity, Phind, Grok, Gemini, You.com and ChatGPT. 
+Analyze the proposals by Perplexity, Phind, Grok, Gemini, You.com and ChatGPT.
 
-Judge each proposal with 1 to 5 emoji stars. Write a brief review for each. 
+Judge each proposal with 1 to 5 emoji stars. Write a brief review for each.
 
 Then distill the most promising and best approaches into one solid unified detailed specification. The spec needs to be written in a way that is easy to understand and easy to use. A senior developer should be able to read it, understand it, and implement the tool based on the spec.
 
@@ -11,35 +10,41 @@ Then distill the most promising and best approaches into one solid unified detai
 
 Here is an analysis of the proposals and a unified, detailed specification for the `imgcolorshine` tool.
 
-***
+______________________________________________________________________
 
 ## 1. Analysis of Proposals
 
 ### 1.1. Perplexity
+
 **Review:** A decent first attempt that correctly identifies the core concepts like using OKLCH and a physics-inspired model. However, the proposed formula for multi-attractor blending is non-standard and poorly explained, making it difficult to implement correctly. It's a good conceptual start but lacks the detailed rigor needed for implementation.
 **Rating:** ⭐⭐⭐☆☆
 
 ### 1.2. Phind
+
 **Review:** This proposal is too simplistic. The mathematical model for similarity and transformation is underdeveloped and contains errors, particularly in handling hue distance. It provides a basic structure but misses critical details like gamma correction and offers a less-than-robust algorithm.
 **Rating:** ⭐⭐☆☆☆
 
 ### 1.3. Grok
+
 **Review:** Grok's proposal correctly identifies the need to compute distance in the Cartesian Oklab space and properly handles hue's angular nature. However, its model for combining attractors is a simple additive approach, which can lead to unpredictable results and color "overshooting," unlike a normalized blending model.
 **Rating:** ⭐⭐⭐☆☆
 
 ### 1.4. Gemini
+
 **Review:** This is an outstanding proposal. It is exceptionally thorough, scientifically rigorous, and structured like a professional technical paper. It provides a deep justification for using OKLCH, offers a sophisticated model for tolerance and strength with non-linear falloff, and specifies a robust Inverse Distance Weighting method for blending. Most importantly, its implementation pipeline is complete, including critical details like gamma correction and gamut clipping. The pseudocode is clear and directly implementable.
 **Rating:** ⭐⭐⭐⭐⭐
 
 ### 1.5. You.com
+
 **Review:** A solid, well-researched summary that touches on all the key aspects of the problem, from perceptual color spaces to gamut mapping. It correctly identifies the core components of the solution. However, it functions more as a good literature review than a concrete specification, lacking the specific, unambiguous formulas and algorithmic detail a developer would need.
 **Rating:** ⭐⭐⭐☆☆
 
 ### 1.6. ChatGPT
+
 **Review:** An excellent, practical, and well-structured proposal. It clearly explains the "why" behind its choices and offers a fantastic discussion of different falloff curves, demonstrating a deep understanding of the implementation nuances. Its description of normalized blending for multiple attractors is clear and correct. Its only minor weakness is the omission of the critical gamma correction step in the final algorithm summary.
 **Rating:** ⭐⭐⭐⭐☆
 
-***
+______________________________________________________________________
 
 ## 2. Unified Specification for `imgcolorshine`
 
@@ -52,16 +57,19 @@ This specification synthesizes the best approaches from the provided proposals, 
 ### 2.2. Theoretical Foundations
 
 #### 2.2.1. The Choice of OKLCH
+
 To manipulate color in a way that feels intuitive, the underlying color model must align with human perception. Traditional models like RGB (hardware-oriented) and HSL (a flawed early attempt at perceptual modeling) are unsuitable. In HSL, for example, pure yellow (`hsl(60, 100%, 50%)`) and pure blue (`hsl(240, 100%, 50%)`) have the same "Lightness" value but are perceived as having dramatically different brightness.
 
 This specification mandates the use of the **OKLCH** color space for all internal calculations. OKLCH is perceptually uniform, meaning a numerical change of a certain amount in its L (Lightness), C (Chroma), or H (Hue) components results in a consistent perceptual change. This allows us to define "color distance" in a meaningful way.
 
 #### 2.2.2. Perceptual Distance (ΔE) in Oklab
+
 The "tolerance" of an attractor requires a reliable way to measure the perceptual difference between two colors. Because OKLCH is uniform, we can use the **Euclidean distance in its underlying Oklab space** as our perceptual difference metric (ΔEok). The Oklab space represents colors using the same Lightness (L) but replaces the polar coordinates of Chroma and Hue with Cartesian `a` (green-red) and `b` (blue-yellow) axes.
 
 The conversion from OKLCH to Oklab is a standard polar-to-Cartesian conversion:
-* `a = C * cos(h)`
-* `b = C * sin(h)` *(hue `h` must be in radians)*
+
+- `a = C * cos(h)`
+- `b = C * sin(h)` *(hue `h` must be in radians)*
 
 The perceptual difference ΔEok between two colors `p1` and `p2` is then:
 `ΔEok = sqrt((L₁ - L₂)² + (a₁ - a₂)² + (b₁ - b₂)²)`
@@ -71,12 +79,15 @@ This metric is both computationally efficient and perceptually accurate, forming
 ### 2.3. The Transformation Model
 
 #### 2.3.1. The Attractor Primitive
+
 Each color attractor is defined by a string: `css_color;tolerance;strength`
-* **`css_color`**: A CSS color specifier (e.g., `red`, `#ff8800`, `oklch(70% 0.2 50)`).
-* **`tolerance` (0-100)**: Controls the "reach" of the attractor. A higher value affects a wider range of colors.
-* **`strength` (0-100)**: Controls the maximum magnitude of the transformation.
+
+- **`css_color`**: A CSS color specifier (e.g., `red`, `#ff8800`, `oklch(70% 0.2 50)`).
+- **`tolerance` (0-100)**: Controls the "reach" of the attractor. A higher value affects a wider range of colors.
+- **`strength` (0-100)**: Controls the maximum magnitude of the transformation.
 
 #### 2.3.2. Single Attractor Influence
+
 For each pixel, we calculate its interaction with each attractor.
 
 **1. Tolerance Field (Radius of Influence)**
@@ -99,15 +110,16 @@ Finally, the **final interpolation weight** `t_interp` is determined by the user
 This `t_interp` value dictates how much the pixel's color will be pulled toward the attractor.
 
 #### 2.3.3. Multi-Attractor Blending
+
 When multiple attractors influence a single pixel, their effects must be blended. We use a **normalized weighted average**, where each attractor's contribution is weighted by its influence.
 
 For a given pixel, we calculate the `t_interp` value from each influential attractor (i.e., each attractor whose tolerance field the pixel falls within). Let's call this value `w_i` for attractor `i`.
 
 The new color `P_final` is a blend of the original pixel color `P_src` and all active attractor colors `C_attri`.
 
-1.  Calculate the total weight: `W_total = Σ w_i`
-2.  If `W_total > 1`, normalize all weights: `w_i = w_i / W_total`. The weight of the original color becomes 0.
-3.  If `W_total <= 1`, the weight of the original color is `w_src = 1 - W_total`.
+1. Calculate the total weight: `W_total = Σ w_i`
+1. If `W_total > 1`, normalize all weights: `w_i = w_i / W_total`. The weight of the original color becomes 0.
+1. If `W_total <= 1`, the weight of the original color is `w_src = 1 - W_total`.
 
 The final color is the weighted average:
 `P_final = (w_src * P_src) + Σ (w_i * C_attri)`
@@ -115,18 +127,21 @@ The final color is the weighted average:
 This calculation must be performed component-wise (for L, C, and H). For **Hue (H)**, a **weighted circular mean** must be used to handle its angular nature correctly.
 
 #### 2.3.4. Selective Channel Application
+
 The `--luminance`, `--saturation` (Chroma), and `--hue` flags restrict the transformation to specific channels. If a flag is disabled, that color component is not changed.
 
 This is implemented by modifying the final blending step. For any disabled channel, the final value is simply the source pixel's original value for that channel, instead of the calculated blended value.
 
 Example: If only `--luminance` and `--hue` are active, the final color will be:
-* `L_final` = blended lightness
-* `C_final` = `C_src` (original chroma is preserved)
-* `H_final` = blended hue
+
+- `L_final` = blended lightness
+- `C_final` = `C_src` (original chroma is preserved)
+- `H_final` = blended hue
 
 ### 2.4. Implementation Specification
 
 #### 2.4.1. CLI Definition
+
 ```bash
 imgcolorshine --input_image <path> \
               [--output_image <path>] \
@@ -135,19 +150,20 @@ imgcolorshine --input_image <path> \
 ```
 
 #### 2.4.2. End-to-End Processing Pipeline
-1.  **Parse Arguments:** Read all CLI arguments. Parse attractor strings and validate them. Convert each attractor's CSS color into OKLCH coordinates.
-2.  **Load Image:** Load the input image. Assume it is in the sRGB color space.
-3.  **Gamma Decode (Critical Step):** Convert the sRGB image data to **Linear sRGB**. All color math must be done in a linear space.
-4.  **Convert to Oklab:** Convert the linear sRGB pixel data to the Oklab color space.
-5.  **Allocate Output Buffer:** Create an empty buffer for the transformed Oklab pixel data.
-6.  **Per-Pixel Transformation Loop:** Iterate through each pixel of the Oklab image.
-    a. Get the source pixel's Oklab color `P_src`.
-    b. Apply the **Multi-Attractor Blending** algorithm from section 3.3 to calculate the final Oklab color `P_final`.
-    c. Store `P_final` in the output buffer.
-7.  **Convert to Linear sRGB:** Convert the Oklab output buffer back to Linear sRGB.
-8.  **Gamut Clipping:** The transformation may produce colors outside the sRGB gamut. These colors must be mapped back into gamut. The recommended method is to preserve the color's L and H while progressively reducing its C (Chroma) until it fits.
-9.  **Gamma Encode:** Convert the gamut-clipped, linear sRGB data back to standard sRGB by applying the sRGB gamma curve.
-10. **Save Image:** Save the final sRGB pixel data to the output file.
+
+1. **Parse Arguments:** Read all CLI arguments. Parse attractor strings and validate them. Convert each attractor's CSS color into OKLCH coordinates.
+1. **Load Image:** Load the input image. Assume it is in the sRGB color space.
+1. **Gamma Decode (Critical Step):** Convert the sRGB image data to **Linear sRGB**. All color math must be done in a linear space.
+1. **Convert to Oklab:** Convert the linear sRGB pixel data to the Oklab color space.
+1. **Allocate Output Buffer:** Create an empty buffer for the transformed Oklab pixel data.
+1. **Per-Pixel Transformation Loop:** Iterate through each pixel of the Oklab image.
+   a. Get the source pixel's Oklab color `P_src`.
+   b. Apply the **Multi-Attractor Blending** algorithm from section 3.3 to calculate the final Oklab color `P_final`.
+   c. Store `P_final` in the output buffer.
+1. **Convert to Linear sRGB:** Convert the Oklab output buffer back to Linear sRGB.
+1. **Gamut Clipping:** The transformation may produce colors outside the sRGB gamut. These colors must be mapped back into gamut. The recommended method is to preserve the color's L and H while progressively reducing its C (Chroma) until it fits.
+1. **Gamma Encode:** Convert the gamut-clipped, linear sRGB data back to standard sRGB by applying the sRGB gamma curve.
+1. **Save Image:** Save the final sRGB pixel data to the output file.
 
 #### 2.4.3. Pseudocode for Core Transformation
 
@@ -239,24 +255,30 @@ return to_degrees(atan2(avg_sin, avg_cos))
 ## 3. Proposal Reviews
 
 ### 3.1. Perplexity's Proposal ⭐⭐⭐
+
 While reference-rich and covering important concepts, this proposal suffers from being more of a literature review than a specification. The excessive citations ([1][2][3]...) make it difficult to follow, and the mathematical models lack concrete implementation details. The multi-attractor blending section is particularly underdeveloped. It reads like a research paper draft rather than a practical specification.
 
 ### 3.2. Phind's Proposal ⭐⭐⭐⭐
+
 A well-structured specification with good balance between theory and practice. The clear sections and algorithm outline are helpful, though there's a mathematical error in the similarity calculation (the `2(C₁·C₂)(1-cos(H₁-H₂))` term is incorrect for hue distance). The practical focus and example usage are strong points, but it could benefit from more detail on falloff functions and edge cases.
 
 ### 3.3. Grok's Proposal ⭐⭐⭐⭐
+
 Excellent organization with practical implementation focus. The command-line specification table is particularly useful, and the mathematical detail is appropriate. However, the notation becomes unnecessarily complex in places (especially the modular arithmetic for hue), and the discussion of different falloff functions is missing. The structured approach with clear parameter definitions is exemplary.
 
 ### 3.4. Gemini's Proposal ⭐⭐⭐⭐⭐
+
 Outstanding specification that sets the gold standard. The theoretical foundations are impeccable, the mathematical models are rigorous yet accessible, and the pseudocode is comprehensive. The tolerance mapping table and parameter glossary are particularly valuable. The discussion of easing functions for attraction falloff shows deep understanding. Only minor weakness is its length, which might intimidate some readers.
 
 ### 3.5. You.com's Proposal ⭐⭐⭐
+
 A decent overview that covers the basics but lacks the depth needed for a robust implementation. The scientific foundation is sound but not thoroughly explored. The mathematical formulas are correct but basic, and the implementation guidance is too high-level. It would serve better as an introduction than a complete specification.
 
 ### 3.6. ChatGPT's Proposal ⭐⭐⭐⭐⭐
+
 Excellent balance of depth and clarity. The discussion of different falloff functions (linear, cosine, Gaussian, sigmoid) is particularly strong. The mathematical explanations are clear and correct, and the handling of multiple attractors through normalized blending is well-explained. The algorithm outline is practical and comprehensive. The channel-specific toggle implementation is clearly detailed.
 
----
+______________________________________________________________________
 
 # Unified Specification for `imgcolorshine`
 
@@ -269,13 +291,15 @@ Excellent balance of depth and clarity. The discussion of different falloff func
 ### 5.1. 2.1 Color Space Foundation
 
 The tool operates internally in **OKLCH** (Lightness, Chroma, Hue), the cylindrical representation of Oklab. This space was chosen for:
+
 - **Perceptual uniformity**: Equal numerical changes produce equal perceived changes
-- **Hue linearity**: No unexpected color shifts during interpolation  
+- **Hue linearity**: No unexpected color shifts during interpolation
 - **Component independence**: L, C, and H can be adjusted separately without artifacts
 
 ### 5.2. 2.2 Color Attractors
 
 Each attractor is defined by three parameters:
+
 - **Color**: Any CSS color specification (e.g., `red`, `#ff0000`, `oklch(0.7 0.2 30)`)
 - **Tolerance** (0-100): Radius of influence in perceptual units
 - **Strength** (0-100): Maximum transformation intensity
@@ -300,14 +324,14 @@ User tolerance values (0-100) map to perceptual distances using:
 ΔE_max = 1.5 × (tolerance/100)²
 ```
 
-| Tolerance | ΔE_max | Perceptual Meaning |
-|-----------|--------|-------------------|
-| 0 | 0.0 | Exact matches only |
-| 10 | 0.015 | Nearly identical colors |
-| 25 | 0.094 | Similar shades |
-| 50 | 0.375 | Related colors |
-| 75 | 0.844 | Broad color families |
-| 100 | 1.500 | Maximum range |
+| Tolerance | ΔE_max | Perceptual Meaning      |
+| --------- | ------ | ----------------------- |
+| 0         | 0.0    | Exact matches only      |
+| 10        | 0.015  | Nearly identical colors |
+| 25        | 0.094  | Similar shades          |
+| 50        | 0.375  | Related colors          |
+| 75        | 0.844  | Broad color families    |
+| 100       | 1.500  | Maximum range           |
 
 ### 6.3. 3.3 Attraction Function
 
@@ -318,6 +342,7 @@ influence = strength/100 × falloff(d/ΔE_max)
 ```
 
 Where `falloff(x)` is a raised cosine function:
+
 ```
 falloff(x) = 0.5 × [1 + cos(π × x)]  for 0 ≤ x ≤ 1
            = 0                        for x > 1
@@ -328,8 +353,8 @@ falloff(x) = 0.5 × [1 + cos(π × x)]  for 0 ≤ x ≤ 1
 When multiple attractors influence a pixel, their effects combine via Inverse Distance Weighting:
 
 1. Calculate each attractor's weight: `w_i = influence_i`
-2. If Σw_i > 1, normalize: `w_i = w_i / Σw_i`
-3. Blend colors:
+1. If Σw_i > 1, normalize: `w_i = w_i / Σw_i`
+1. Blend colors:
    ```
    C_final = (1 - Σw_i) × C_original + Σ(w_i × C_attractor_i)
    ```
@@ -378,7 +403,7 @@ def process_image(image, attractors, flags):
 When flags restrict transformation to specific channels:
 
 - **`--luminance` only**: Keep C and H from original, blend only L
-- **`--saturation` only**: Keep L and H from original, blend only C  
+- **`--saturation` only**: Keep L and H from original, blend only C
 - **`--hue` only**: Keep L and C from original, rotate H along shortest arc
 
 ## 8. Command-Line Interface
@@ -394,7 +419,7 @@ imgcolorshine --input_image <path> [--output_image <path>]
 - `--input_image`: Input file path (required)
 - `--output_image`: Output file path (auto-generated if omitted)
 - `--luminance`: Enable lightness transformation
-- `--saturation`: Enable chroma transformation  
+- `--saturation`: Enable chroma transformation
 - `--hue`: Enable hue transformation
 - Color attractors: One or more in format `color;tolerance;strength`
 
@@ -421,6 +446,7 @@ imgcolorshine --input_image portrait.jpg --saturation \
 ### 9.1. 6.1 Color Space Conversions
 
 Implement or use libraries for:
+
 - sRGB ↔ Linear RGB (gamma encoding/decoding)
 - Linear RGB ↔ XYZ (D65 illuminant)
 - XYZ ↔ Oklab ↔ OKLCH
@@ -428,6 +454,7 @@ Implement or use libraries for:
 ### 9.2. 6.2 CSS Color Parsing
 
 Support standard CSS color formats:
+
 - Named colors: `red`, `blue`, `salmon`
 - Hex: `#rgb`, `#rrggbb`, `#rrggbbaa`
 - Functions: `rgb()`, `hsl()`, `oklch()`
@@ -451,10 +478,10 @@ Support standard CSS color formats:
 ### 10.1. 7.1 Test Cases
 
 1. Single attractor with varying tolerance/strength
-2. Multiple overlapping attractors
-3. Channel-specific transformations
-4. Out-of-gamut color handling
-5. Large images (performance testing)
+1. Multiple overlapping attractors
+1. Channel-specific transformations
+1. Out-of-gamut color handling
+1. Large images (performance testing)
 
 ### 10.2. 7.2 Validation
 
@@ -475,16 +502,16 @@ Support standard CSS color formats:
 
 ### 11.1. 1 Proposal Reviews
 
-| # | Source         | Rating | Short appraisal                                                                                                                                                                                                           |
-| - | -------------- | :----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 | **Perplexity** |  ⭐⭐⭐⭐  | Clear structure, cites sources, uses an exponential fall‑off and weighted blending. However the final “normalisation” formula is mathematically wrong (double counts P) and channel flags are handled only superficially. |
-| 2 | **Phind**      |   ⭐⭐⭐  | Succinct and easy to read but over‑simplified: distance metric is half‑baked, multi‑attractor interaction is just “average”, no gamut or edge‑case notes, and no colour‑space conversion details.                         |
-| 3 | **Grok**       |  ⭐⭐⭐⭐½ | Very solid: derives distance in Oklab, linear fall‑off, proper IDW weighting, good handling of channel flags and gamut, plus worked example. Minor quibbles: tolerance scaling is hard‑wired and the text is quite dense. |
-| 4 | **Gemini**     |  ⭐⭐⭐⭐  | Deep discussion of colour theory and perceptual issues; maps tolerance non‑linearly; introduces easing functions and IDW. Down‑side: extremely long, some digressions, and no concise implementation section.             |
-| 5 | **You.com**    |  ⭐⭐⭐⭐  | Balanced: good explanation of ΔE\_ok, fall‑off choices, gamut mapping, and performance hints. Channel flags handled but not fully formalised; no explicit pseudocode.                                                     |
-| 6 | **ChatGPT**    |  ⭐⭐⭐⭐½ | Comprehensive and pragmatic. Gives clean IDW normalised blending, clear channel‑flag semantics, raised‑cosine default fall‑off, gamut handling, and vectorised pseudocode. A bit verbose but closest to “ready‑to‑code”.  |
+| #   | Source         |  Rating   | Short appraisal                                                                                                                                                                                                           |
+| --- | -------------- | :-------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Perplexity** | ⭐⭐⭐⭐  | Clear structure, cites sources, uses an exponential fall‑off and weighted blending. However the final “normalisation” formula is mathematically wrong (double counts P) and channel flags are handled only superficially. |
+| 2   | **Phind**      |  ⭐⭐⭐   | Succinct and easy to read but over‑simplified: distance metric is half‑baked, multi‑attractor interaction is just “average”, no gamut or edge‑case notes, and no colour‑space conversion details.                         |
+| 3   | **Grok**       | ⭐⭐⭐⭐½ | Very solid: derives distance in Oklab, linear fall‑off, proper IDW weighting, good handling of channel flags and gamut, plus worked example. Minor quibbles: tolerance scaling is hard‑wired and the text is quite dense. |
+| 4   | **Gemini**     | ⭐⭐⭐⭐  | Deep discussion of colour theory and perceptual issues; maps tolerance non‑linearly; introduces easing functions and IDW. Down‑side: extremely long, some digressions, and no concise implementation section.             |
+| 5   | **You.com**    | ⭐⭐⭐⭐  | Balanced: good explanation of ΔE_ok, fall‑off choices, gamut mapping, and performance hints. Channel flags handled but not fully formalised; no explicit pseudocode.                                                      |
+| 6   | **ChatGPT**    | ⭐⭐⭐⭐½ | Comprehensive and pragmatic. Gives clean IDW normalised blending, clear channel‑flag semantics, raised‑cosine default fall‑off, gamut handling, and vectorised pseudocode. A bit verbose but closest to “ready‑to‑code”.  |
 
----
+______________________________________________________________________
 
 ## 12. 2 Unified Specification for **`imgcolorshine`**
 
@@ -492,7 +519,7 @@ Support standard CSS color formats:
 
 Re‑colour an input image by **attracting each pixel’s colour toward one or more user‑defined “colour attractors”** in the perceptually‑uniform **OKLCH** space, with separate switches for lightness (L), chroma (C) and hue (H).
 
----
+______________________________________________________________________
 
 ### 12.2. 2.2 Command‑line interface
 
@@ -516,7 +543,7 @@ imgcolorshine photo.jpg --luminance --chroma \
   "red;40;80"  "oklch(70% 0.20 260);25;60"
 ```
 
----
+______________________________________________________________________
 
 ### 12.3. 2.3 Colour maths
 
@@ -524,11 +551,11 @@ imgcolorshine photo.jpg --luminance --chroma \
 | -------- | --------------------------------------------------------------- |
 | **p**    | pixel colour in cartesian Oklab **v₀ = (L,a,b)**                |
 | **aᵢ**   | attractor *i* in Oklab **vᵢ = (Lᵢ,aᵢ,bᵢ)**                      |
-| **dᵢ**   | Euclidean distance ‖v₀ − vᵢ‖ (ΔE\_ok)                           |
+| **dᵢ**   | Euclidean distance ‖v₀ − vᵢ‖ (ΔE_ok)                            |
 | **Tᵢ**   | tolerance radius (user % × 1.00)                                |
 | **Sᵢ**   | strength factor (user % / 100)                                  |
 | **f(x)** | fall‑off curve; default raised‑cosine *0.5(1+cos πx)* for 0≤x≤1 |
-| **wᵢ**   | raw weight = Sᵢ · f(dᵢ/Tᵢ) if dᵢ < Tᵢ else 0                    |
+| **wᵢ**   | raw weight = Sᵢ · f(dᵢ/Tᵢ) if dᵢ \< Tᵢ else 0                   |
 | **W**    | Σwᵢ (total raw weight)                                          |
 
 #### 12.3.1. 2.3.1 Channel masking
@@ -552,7 +579,7 @@ After the blend (below), overwrite the corresponding channel with the original v
 4. New colour vₙ = (1 − W)·v₀  +  Σ wᵢ·vᵢ
 ```
 
-> *Why?*  Steps 3–4 implement **normalised inverse‑distance weighting** (IDW) so contributions never overshoot and the original colour is preserved when total pull is weak.
+> *Why?* Steps 3–4 implement **normalised inverse‑distance weighting** (IDW) so contributions never overshoot and the original colour is preserved when total pull is weak.
 
 #### 12.3.3. 2.3.3 Fall‑off options
 
@@ -560,35 +587,41 @@ After the blend (below), overwrite the corresponding channel with the original v
 | -------- | ---------------- | -------------- |
 | linear   | 1 − x            | fastest        |
 | cosine\* | 0.5 (1 + cos πx) | smooth default |
-| gauss    | exp\[ −4 x² ]    | very soft      |
+| gauss    | exp[ −4 x² ]     | very soft      |
 
----
+______________________________________________________________________
 
 ### 12.4. 2.4 Pipeline
 
 1. **Read input** (Pillow/OpenCV). Assume sRGB.
-2. **Convert to linear sRGB**, then **to Oklab** (vectorised NumPy).
-3. **Parse attractors:**
 
-   * use `colour-science`, `coloraide`, or `culori` to read any CSS colour → OKLCH → Oklab.
-   * tolerance % → ΔE units: *T = tol / 100 × 1.0* (full Oklab range).
-4. **Process pixels** with algorithm § 2.3 (vectorised where possible).
-5. **Optional gamut mapping:** if Oklab→sRGB conversion yields RGB <0 or >1, reduce chroma along constant L,h until in‑gamut.
-6. **Convert back to sRGB**, apply gamma (IEC 61966‑2‑1 curve).
-7. **Write output**. If `--output_image` absent, append `_colorshine` before extension.
+1. **Convert to linear sRGB**, then **to Oklab** (vectorised NumPy).
 
----
+1. **Parse attractors:**
+
+   - use `colour-science`, `coloraide`, or `culori` to read any CSS colour → OKLCH → Oklab.
+   - tolerance % → ΔE units: *T = tol / 100 × 1.0* (full Oklab range).
+
+1. **Process pixels** with algorithm § 2.3 (vectorised where possible).
+
+1. **Optional gamut mapping:** if Oklab→sRGB conversion yields RGB \<0 or >1, reduce chroma along constant L,h until in‑gamut.
+
+1. **Convert back to sRGB**, apply gamma (IEC 61966‑2‑1 curve).
+
+1. **Write output**. If `--output_image` absent, append `_colorshine` before extension.
+
+______________________________________________________________________
 
 ### 12.5. 2.5 Complexity & performance
 
 Time O(P·N) where *P* = pixels, *N* = attractors.
 Optimise by:
 
-* broadcasting NumPy arrays (whole image vs list of attractors)
-* processing in tiles to limit RAM on large images
-* optional OpenCL/CUDA kernel for realtime use
+- broadcasting NumPy arrays (whole image vs list of attractors)
+- processing in tiles to limit RAM on large images
+- optional OpenCL/CUDA kernel for realtime use
 
----
+______________________________________________________________________
 
 ### 12.6. 2.6 Error handling
 
@@ -599,7 +632,7 @@ Optimise by:
 | No channel flag given             | error (must choose at least one) |
 | All tolerance = 0 or strength = 0 | warn “no effect”                 |
 
----
+______________________________________________________________________
 
 ### 12.7. 2.7 Worked example
 
@@ -611,20 +644,20 @@ A pixel **p = oklch(0.60 0.12 40°)**, two attractors
 | blue #0080ff                | 20  | 60    | **v₂**     |
 
 1. d₁ ≈ 14, T₁ = 0.30 → x₁=0.47 → w₁ = 0.8 · f(0.47)=0.8·0.19≈0.152
-2. d₂ ≈ 48, T₂ = 0.20 → outside tolerance → w₂=0
-3. W = 0.152 <1: keep 0.848 of original, 0.152 of attractor.
-4. Blend → slight warm shift toward red, leaving lightness/chroma almost intact.
+1. d₂ ≈ 48, T₂ = 0.20 → outside tolerance → w₂=0
+1. W = 0.152 \<1: keep 0.848 of original, 0.152 of attractor.
+1. Blend → slight warm shift toward red, leaving lightness/chroma almost intact.
 
----
+______________________________________________________________________
 
 ### 12.8. 2.8 Extensibility (non‑blocking ideas)
 
-* `--preview-scale` down‑samples for a fast preview.
-* `--lut 33` dumps a 3‑D LUT for GPU use.
-* Spatial attractors (colour + (x,y)) using Radial Basis Functions.
-* Alternative distance metric `--metric ciede2000` (slower, high‑accuracy).
+- `--preview-scale` down‑samples for a fast preview.
+- `--lut 33` dumps a 3‑D LUT for GPU use.
+- Spatial attractors (colour + (x,y)) using Radial Basis Functions.
+- Alternative distance metric `--metric ciede2000` (slower, high‑accuracy).
 
----
+______________________________________________________________________
 
 ### 12.9. 2.9 Reference implementation skeleton (Python ≥ 3.12)
 
@@ -691,17 +724,16 @@ if __name__ == "__main__":
 
 *(Functions `rgb_to_oklab`, `oklab_to_srgb`, fall‑off kernels, and masking logic are straightforward one‑liners or small helpers; see spec § 2.3.)*
 
----
+______________________________________________________________________
 
 ### 12.10. 3 Summary
 
 This unified specification keeps the **best ideas** from the six proposals:
 
-* **Oklab Euclidean ΔE** (Grok, ChatGPT, You.com) for speed & perceptual fidelity.
-* **Raised‑cosine default fall‑off** (ChatGPT) but pluggable (Gemini).
-* **Normalised IDW blending** (ChatGPT & Grok) – smooth, stable.
-* **Channel‑flag masking** (all) with explicit pre/post rules (Gemini clarity).
-* **Vectorised pipeline, gamut clipping, CLI ergonomics** (Perplexity, You.com).
+- **Oklab Euclidean ΔE** (Grok, ChatGPT, You.com) for speed & perceptual fidelity.
+- **Raised‑cosine default fall‑off** (ChatGPT) but pluggable (Gemini).
+- **Normalised IDW blending** (ChatGPT & Grok) – smooth, stable.
+- **Channel‑flag masking** (all) with explicit pre/post rules (Gemini clarity).
+- **Vectorised pipeline, gamut clipping, CLI ergonomics** (Perplexity, You.com).
 
 A senior developer can drop the reference skeleton into a project, plug in the missing one‑liner maths, and have a working, extensible `imgcolorshine` in a few hours.
-

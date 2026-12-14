@@ -41,21 +41,25 @@ python -m line_profiler script_to_profile.py
 ## Test-Driven Development Process
 
 ### 1. Write Test First
+
 - Define expected behavior
 - Create minimal test case
 - Run test (should fail)
 
 ### 2. Implement Feature
+
 - Write minimal code to pass test
 - Focus on correctness first
 - Optimize later if needed
 
 ### 3. Refactor
+
 - Clean up implementation
 - Ensure tests still pass
 - Add edge case tests
 
 ### 4. Document
+
 - Update docstrings
 - Add usage examples
 - Update README if needed
@@ -63,16 +67,19 @@ python -m line_profiler script_to_profile.py
 ## Continuous Improvement
 
 ### 1. Regular Coverage Checks
+
 - Aim for >80% coverage on critical modules
 - Focus on untested code paths
 - Add tests for bug fixes
 
 ### 2. Performance Monitoring
+
 - Track performance metrics over time
 - Benchmark before/after optimizations
 - Document performance characteristics
 
 ### 3. Code Quality
+
 - Run linters regularly: `./cleanup.sh`
 - Keep type hints up to date
 - Refactor complex functions
@@ -80,16 +87,19 @@ python -m line_profiler script_to_profile.py
 ## Bug Fix Process
 
 ### 1. Reproduce Issue
+
 - Create minimal test case
 - Verify bug exists
 - Add failing test
 
 ### 2. Fix Bug
+
 - Make minimal change
 - Ensure test passes
 - Check for side effects
 
 ### 3. Prevent Regression
+
 - Keep test in suite
 - Document fix
 - Consider related issues
@@ -120,16 +130,19 @@ python -m pytest --cov=src/imgcolorshine --cov-report=html
 ## Test Organization
 
 ### Test Categories
+
 1. **Unit Tests**: Test individual functions/methods
-2. **Integration Tests**: Test module interactions
-3. **Performance Tests**: Benchmark critical paths
-4. **End-to-End Tests**: Test complete workflows
+1. **Integration Tests**: Test module interactions
+1. **Performance Tests**: Benchmark critical paths
+1. **End-to-End Tests**: Test complete workflows
 
 ### Test Naming Convention
+
 - `test_<feature>_<scenario>_<expected_result>`
 - Example: `test_attractor_parsing_invalid_format_raises_error`
 
 ### Test Structure
+
 ```python
 def test_feature_scenario():
     """Test description."""
@@ -146,6 +159,7 @@ def test_feature_scenario():
 ## Coverage Goals
 
 ### Current Status (43%) ✅
+
 - CLI: 86% ✅ (was 0%)
 - Main interface: 49% (was 19%)
 - I/O: 53% (was 16%)
@@ -156,6 +170,7 @@ def test_feature_scenario():
 - Hierar: 77% ✅ (was 55%)
 
 ### Target Coverage
+
 - Critical modules: >80%
 - Utility modules: >60%
 - Overall: >50%
@@ -163,12 +178,14 @@ def test_feature_scenario():
 ## Performance Benchmarks
 
 ### Baseline Performance
+
 - 256×256: ~44ms
 - 512×512: ~301ms
 - 1920×1080: ~2-3s
 - 4K: ~8-12s
 
 ### Performance Tests Should Verify
+
 - Numba optimizations provide speedup
 - GPU acceleration when available
 - LUT provides performance gains

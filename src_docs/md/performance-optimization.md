@@ -24,10 +24,10 @@ graph TD
 ### Optimization Layers
 
 1. **GPU Acceleration (CuPy):** 10-50x speedup for large images
-2. **3D Lookup Tables:** 5-20x speedup for repeated transformations
-3. **Numba JIT Compilation:** 3-10x speedup over pure Python
-4. **Mypyc Compilation:** 2-5x speedup for core modules
-5. **Vectorized NumPy:** 2-3x speedup over scalar operations
+1. **3D Lookup Tables:** 5-20x speedup for repeated transformations
+1. **Numba JIT Compilation:** 3-10x speedup over pure Python
+1. **Mypyc Compilation:** 2-5x speedup for core modules
+1. **Vectorized NumPy:** 2-3x speedup over scalar operations
 
 ## GPU Acceleration
 
@@ -65,11 +65,11 @@ print(f'Device name: {cp.cuda.Device().name}')
 #### Speedup by Image Size
 
 | Image Resolution | CPU Time | GPU Time | Speedup |
-|------------------|----------|----------|---------|
-| 1024×1024 | 2.1s | 0.8s | 2.6x |
-| 2048×2048 | 8.5s | 1.2s | 7.1x |
-| 4096×4096 | 34.2s | 2.8s | 12.2x |
-| 8192×8192 | 142.8s | 7.1s | 20.1x |
+| ---------------- | -------- | -------- | ------- |
+| 1024×1024        | 2.1s     | 0.8s     | 2.6x    |
+| 2048×2048        | 8.5s     | 1.2s     | 7.1x    |
+| 4096×4096        | 34.2s    | 2.8s     | 12.2x   |
+| 8192×8192        | 142.8s   | 7.1s     | 20.1x   |
 
 #### GPU Memory Management
 
@@ -84,8 +84,9 @@ imgcolorshine shine large_image.jpg "blue;50;70" --gpu=True --verbose=True
 ```
 
 **Memory Usage Patterns:**
+
 - Color space conversions: ~3x image size in VRAM
-- Distance calculations: ~2x image size in VRAM  
+- Distance calculations: ~2x image size in VRAM
 - Transformation kernels: ~4x image size in VRAM
 - Peak usage: ~6-8x image size
 
@@ -116,9 +117,9 @@ LUTs provide massive speedups for repeated transformations with identical parame
 ### How LUTs Work
 
 1. **Pre-computation:** Sample the RGB color space systematically
-2. **Transformation:** Apply attractors to each sample point
-3. **Storage:** Store results in a 3D grid (e.g., 65×65×65)
-4. **Runtime:** Use trilinear interpolation for any input color
+1. **Transformation:** Apply attractors to each sample point
+1. **Storage:** Store results in a 3D grid (e.g., 65×65×65)
+1. **Runtime:** Use trilinear interpolation for any input color
 
 ### LUT Configuration
 
@@ -135,12 +136,12 @@ imgcolorshine shine image.jpg "blue;50;70" --lut_size=129 # Slower build, more a
 
 #### LUT Performance by Size
 
-| LUT Size | Memory | Build Time | Accuracy | Best Use |
-|----------|--------|------------|----------|----------|
-| 17³ | 20KB | 0.1s | Good | Quick previews |
-| 33³ | 140KB | 0.5s | Very Good | General use |
-| 65³ | 1.1MB | 2.1s | Excellent | High quality |
-| 129³ | 8.5MB | 8.7s | Near-Perfect | Critical work |
+| LUT Size | Memory | Build Time | Accuracy     | Best Use       |
+| -------- | ------ | ---------- | ------------ | -------------- |
+| 17³      | 20KB   | 0.1s       | Good         | Quick previews |
+| 33³      | 140KB  | 0.5s       | Very Good    | General use    |
+| 65³      | 1.1MB  | 2.1s       | Excellent    | High quality   |
+| 129³     | 8.5MB  | 8.7s       | Near-Perfect | Critical work  |
 
 ### LUT Workflow Optimization
 
@@ -172,6 +173,7 @@ done
 #### LUT Cache Management
 
 LUTs are automatically cached based on:
+
 - Attractor specifications
 - Channel flags (luminance, saturation, hue)
 - LUT size
@@ -185,10 +187,10 @@ LUTs are automatically cached based on:
 ### LUT Limitations
 
 !!! warning "LUT Constraints"
-    - **Identical Parameters:** All settings must match exactly
-    - **Tolerance Approximation:** Uses simplified distance model
-    - **Memory Usage:** Large LUTs consume significant RAM
-    - **Build Time:** Initial LUT creation adds overhead
+\- **Identical Parameters:** All settings must match exactly
+\- **Tolerance Approximation:** Uses simplified distance model
+\- **Memory Usage:** Large LUTs consume significant RAM
+\- **Build Time:** Initial LUT creation adds overhead
 
 ## Numba JIT Optimization
 
@@ -226,11 +228,13 @@ imgcolorshine shine image.jpg "blue;50;70" --fused_kernel=True
 ```
 
 **Fused Kernel Benefits:**
+
 - Reduced memory bandwidth
 - Improved cache locality
 - Lower Python overhead
 
 **When to Use:**
+
 - Large images (>2K resolution)
 - CPU-bound scenarios (no GPU)
 - Multiple attractor transformations
@@ -263,11 +267,11 @@ imgcolorshine shine huge_image.jpg "blue;50;70" --tile_size=2048 # Larger tiles,
 ### Memory Usage Guidelines
 
 | Image Size | RAM Required | Recommended Tile Size |
-|------------|--------------|----------------------|
-| 2K (2048²) | 2-4GB | 1024 (default) |
-| 4K (4096²) | 4-8GB | 1024-2048 |
-| 8K (8192²) | 8-16GB | 2048 |
-| 16K+ | 16GB+ | 2048-4096 |
+| ---------- | ------------ | --------------------- |
+| 2K (2048²) | 2-4GB        | 1024 (default)        |
+| 4K (4096²) | 4-8GB        | 1024-2048             |
+| 8K (8192²) | 8-16GB       | 2048                  |
+| 16K+       | 16GB+        | 2048-4096             |
 
 ### Memory Monitoring
 
@@ -277,6 +281,7 @@ imgcolorshine shine large_image.jpg "blue;50;70" --verbose=True
 ```
 
 Example output:
+
 ```
 INFO: Image size: 4096x4096 (16M pixels)
 INFO: Using tile size: 1024x1024
@@ -297,19 +302,22 @@ imgcolorshine shine massive_image.jpg "blue;50;70" \
 ```
 
 **Process:**
+
 1. **Downscale:** Create lower resolution version
-2. **Transform:** Apply attractors to downscaled image
-3. **Upscale:** Use results to guide full-resolution processing
-4. **Refine:** Apply corrections at full resolution
+1. **Transform:** Apply attractors to downscaled image
+1. **Upscale:** Use results to guide full-resolution processing
+1. **Refine:** Apply corrections at full resolution
 
 ### Benefits and Trade-offs
 
 **Benefits:**
+
 - Handles arbitrarily large images
 - Reduces memory pressure
 - Maintains visual quality
 
 **Trade-offs:**
+
 - Slightly longer processing time
 - Small accuracy differences in edge cases
 
@@ -366,6 +374,7 @@ imgcolorshine shine image.jpg "blue;50;70" --verbose=True
 ```
 
 Example output:
+
 ```
 INFO: Color space conversion: 0.12s
 INFO: Distance calculation: 0.34s  
@@ -507,6 +516,7 @@ imgcolorshine shine real_image.jpg "blue;50;70"
 #### GPU Not Detected
 
 **Diagnosis:**
+
 ```bash
 python -c "
 try:
@@ -518,14 +528,16 @@ except:
 ```
 
 **Solutions:**
+
 1. Install correct CuPy version for your CUDA
-2. Update NVIDIA drivers
-3. Verify CUDA installation
+1. Update NVIDIA drivers
+1. Verify CUDA installation
 
 #### Memory Errors
 
 **Symptoms:** OOM (Out of Memory) errors
 **Solutions:**
+
 ```bash
 # Reduce tile size
 imgcolorshine shine image.jpg "blue;50;70" --tile_size=512
@@ -590,8 +602,8 @@ imgcolorshine shine final.jpg "attractor" --lut_size=65 --gpu=True
 With performance optimization mastered:
 
 1. **[Color Science](color-science.md)** - Understand the mathematical foundations
-2. **[API Reference](api-reference.md)** - Programmatic usage for automation
-3. **[Development](development.md)** - Contribute to imgcolorshine's performance
+1. **[API Reference](api-reference.md)** - Programmatic usage for automation
+1. **[Development](development.md)** - Contribute to imgcolorshine's performance
 
 !!! tip "Performance Monitoring"
-    Always use `--verbose=True` when optimizing to understand where time is spent in your specific use case.
+Always use `--verbose=True` when optimizing to understand where time is spent in your specific use case.

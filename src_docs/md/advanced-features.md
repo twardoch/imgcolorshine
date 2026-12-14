@@ -21,6 +21,7 @@ imgcolorshine shine portrait.jpg \
 ```
 
 This technique:
+
 - Targets different luminosity ranges
 - Creates depth and dimension
 - Mimics professional color grading workflows
@@ -190,12 +191,12 @@ Leverage strength values above 100 for special effects.
 
 Strength > 100 progressively flattens the falloff curve:
 
-| Strength | Falloff Behavior | Use Case |
-|----------|------------------|----------|
-| 50-100 | Natural gradient | Realistic adjustments |
-| 101-130 | Slight flattening | Enhanced natural look |
-| 131-170 | Moderate flattening | Stylized effects |
-| 171-200 | Near-uniform | Duotone/posterization |
+| Strength | Falloff Behavior    | Use Case              |
+| -------- | ------------------- | --------------------- |
+| 50-100   | Natural gradient    | Realistic adjustments |
+| 101-130  | Slight flattening   | Enhanced natural look |
+| 131-170  | Moderate flattening | Stylized effects      |
+| 171-200  | Near-uniform        | Duotone/posterization |
 
 ### Duotone and Posterization Effects
 
@@ -652,8 +653,8 @@ def add_processing_metadata(image_path, attractors, **kwargs):
 With advanced features mastered:
 
 1. **[Performance Optimization](performance-optimization.md)** - Maximize processing speed
-2. **[Color Science](color-science.md)** - Understand the mathematical foundations
-3. **[API Reference](api-reference.md)** - Programmatic usage and integration
+1. **[Color Science](color-science.md)** - Understand the mathematical foundations
+1. **[API Reference](api-reference.md)** - Programmatic usage and integration
 
 !!! tip "Creative Exploration"
-    The most powerful techniques often combine multiple concepts. Try layering different attractor strategies and channel controls to create unique artistic looks.
+The most powerful techniques often combine multiple concepts. Try layering different attractor strategies and channel controls to create unique artistic looks.

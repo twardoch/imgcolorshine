@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - **Flat public API surface.** Top-level `engine`, `colorshine`, `io`, `gamut`,
   `cli`, and `utils` modules now re-export the core symbols, so both
   `from imgcolorshine import ColorTransformer` and
@@ -18,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Project icon** at `src_docs/md/assets/icon.png`, used as the docs logo/favicon.
 
 ### Changed
+
 - **Dropped Mypyc ahead-of-time compilation.** The package now ships as pure
   Python plus Numba JIT kernels. Removed the `hatch-mypyc` build hook,
   `[tool.mypyc]` config, and the `hatch-mypyc` entry from the `speedups` extra.
@@ -32,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   corrected the README architecture/performance sections (no more Mypyc claims).
 
 ### Fixed
+
 - **Wheel packaging bug (release blocker):** the build `exclude` list dropped
   `__init__.py`, `__main__.py`, and `lut.py`, producing an unimportable wheel.
   The exclude list now only omits caches.
@@ -44,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [3.3.4] - 2025-06-16
 
 ### Added
+
 - **Comprehensive Test Suite for Engine**
   - Created `test_engine_correctness.py` with 8 comprehensive tests
   - Tests for tolerance behavior (0%, 100%, percentile-based)
@@ -53,7 +57,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - All tests now passing with proper understanding of the engine's behavior
 
 ### Changed
+
 - **Architecture Refactor**: Reorganized codebase into a clean three-tier structure for improved performance and maintainability
+
   - Consolidated all Numba-optimized code into `src/imgcolorshine/fast_numba/` subdirectory
   - Extracted pure Python performance-critical functions into `src/imgcolorshine/fast_mypyc/` for ahead-of-time compilation
   - Removed deprecated compatibility shims (`trans_numba.py`, `falloff.py` in root directory)
@@ -61,7 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - `engine_kernels.py`: Fused transformation kernel extracted from engine.py
     - `utils.py`: Moved from root directory, contains 6 numba-optimized utility functions
   - New modules in `fast_mypyc/`:
-    - `engine_helpers.py`: Pure Python transformation functions (blend_pixel_colors, _calculate_weights_percentile, _transform_pixels_percentile_vec)
+    - `engine_helpers.py`: Pure Python transformation functions (blend_pixel_colors, \_calculate_weights_percentile, \_transform_pixels_percentile_vec)
     - `gamut_helpers.py`: Gamut mapping functions (is_in_gamut, map_oklab_to_gamut, analyze_gamut_coverage, create_gamut_boundary_lut)
     - `colorshine_helpers.py`: Helper functions (parse_attractor, generate_output_path)
   - All numba-dependent code is now isolated in `fast_numba/` for better modularity
@@ -69,6 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Existing public API remains unchanged - all imports are transparently redirected
 
 - **Documentation Updates**
+
   - Updated README.md with new performance optimization flags
   - Added GPU acceleration documentation
   - Added LUT acceleration documentation
@@ -78,6 +85,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Updated performance benchmarks with GPU and LUT timings
 
 ### Fixed
+
 - **Test Suite Corrections**
   - Fixed incorrect assumptions in `test_engine.py` about tolerance and strength behavior
   - Updated tests to understand percentile-based tolerance model
@@ -90,6 +98,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This release represents a massive refactoring and optimization effort that has transformed `imgcolorshine` into a stable, maintainable, and exceptionally high-performance tool.
 
 #### Phase 0: Triage and Repair
+
 - Fixed critical errors preventing test collection
 - Removed non-existent `test_tolerance.py` import
 - Fixed missing `is_in_gamut_srgb` export by refactoring `trans_numba.py`
@@ -97,36 +106,42 @@ This release represents a massive refactoring and optimization effort that has t
   - Updated all references throughout the codebase
 
 #### Phase 1: Code Cleanup and Refactoring
+
 - **Fixed Boolean Positional Arguments**: Added `*` to enforce keyword-only arguments across all functions
 - **Removed Magic Numbers**: Created module-level constants for clarity
   - `ATTRACTOR_PARTS`, `TOLERANCE_MIN/MAX`, `STRENGTH_MIN/MAX`
   - `STRENGTH_TRADITIONAL_MAX`, `FULL_CIRCLE_DEGREES`
-- **Fixed Type Errors**: 
+- **Fixed Type Errors**:
   - Added missing return type annotations
   - Added type ignore comments for `numba.prange` and untyped imports
   - Fixed `fire` import type issues
 - **Variable Naming**: Standardized lightness variable naming (using 'L' consistently)
 
 #### Phase 2: Core Logic Consolidation
+
 - **Removed Dead Code**: Deleted the entire `process_with_optimizations` function and related dead code paths
 - **Cleaned Up CLI**: Removed references to defunct optimization flags (`fast_hierar`, `fast_spatial`)
 - **Consolidated Logic**: Ensured clean separation of concerns with `ColorTransformer` handling all transformation logic
 
 #### Phase 3: Aggressive Performance Optimization
+
 - **Fused Numba Kernel** (`_fused_transform_kernel`):
+
   - Processes one pixel at a time through entire pipeline
   - Keeps intermediate values in CPU registers
   - Eliminates large intermediate array allocations
   - Parallel processing with `numba.prange`
   - Added `--fused_kernel` CLI flag
-  
+
 - **GPU Acceleration**:
+
   - Implemented `_transform_pixels_gpu` using CuPy
   - Automatic fallback to CPU when GPU unavailable
   - Efficient data transfer and computation on GPU
   - Added `--gpu` CLI flag (default: True)
-  
+
 - **3D LUT Acceleration** (`lut.py`):
+
   - Pre-computed color transformations on 3D grid
   - Trilinear interpolation for fast lookups
   - SHA256-based caching system
@@ -134,6 +149,7 @@ This release represents a massive refactoring and optimization effort that has t
   - Provides 5-20x speedup with cached lookups
 
 #### Phase 4: Build System and Packaging
+
 - **Enabled MyPyc Compilation**:
   - Added `hatch-mypyc` to build requirements
   - Configured compilation for pure Python modules
@@ -141,6 +157,7 @@ This release represents a massive refactoring and optimization effort that has t
   - Set optimization level to 3 with stripped asserts
 
 ### Performance Improvements Summary
+
 - Fused kernel reduces memory traffic by ~80%
 - GPU acceleration provides 10-100x speedup on compatible hardware
 - 3D LUT provides 5-20x speedup with near-instant cached lookups
@@ -148,6 +165,7 @@ This release represents a massive refactoring and optimization effort that has t
 - Combined optimizations enable sub-10ms processing for 1920×1080 images
 
 ### CLI Enhancements
+
 - Added `--fused_kernel` flag for optimized CPU processing
 - Added `--gpu` flag for GPU acceleration (default: True)
 - Added `--lut_size` parameter for LUT resolution
@@ -179,6 +197,7 @@ This release represents a massive refactoring and optimization effort that has t
 ## [3.2.5] - 2025-06-15
 
 ### Changed
+
 - **Development Workflow Improvements**
   - Updated `cleanup.sh` to use `python -m uv run` instead of `uvx` for better compatibility
   - Removed unused dependencies (`scipy-stubs`, `types-pillow`) from `uv.lock`
@@ -186,7 +205,9 @@ This release represents a massive refactoring and optimization effort that has t
   - Updated `llms.txt` to reflect current test files including `test_cli.py` and `test_colorshine.py`
 
 ### Added
+
 - **Major Test Suite Expansion - Coverage Improved from 41% to 50%**
+
   - Created comprehensive test suite for `kernel.py` (17 tests)
     - Tests for pixel transformation, channel control, multiple attractors
     - Tests for tolerance/strength effects, gamut mapping
@@ -206,6 +227,7 @@ This release represents a massive refactoring and optimization effort that has t
   - Total of 199 passing tests with 11 tests still requiring fixes
 
 - **New Numba utility module** (`numba_utils.py`)
+
   - Added optimized batch color distance computation
   - Added nearest attractor finding with parallel processing
   - Added tile uniformity computation for spatial coherence
@@ -214,6 +236,7 @@ This release represents a massive refactoring and optimization effort that has t
   - Added perceptually-correct downsampling in Oklab space
 
 - **Numba optimizations for performance-critical functions**
+
   - Hierarchical processing (`hierar.py`)
     - `compute_difference_mask` now uses perceptual color distance in Oklab space with parallel processing (~10-50x speedup)
     - `detect_gradient_regions` uses Numba-optimized Sobel operators for gradient detection
@@ -225,16 +248,19 @@ This release represents a massive refactoring and optimization effort that has t
     - `batch_map_oklch` uses parallel processing for batch gamut mapping (2-5x speedup)
 
 - **Mypyc compilation support**
+
   - Added mypyc configuration in `pyproject.toml`
   - Created `build_ext.py` for custom build process
   - Configured modules for compilation: `color`, `transform`, `io`, `falloff`
 
 - **Development Infrastructure**
+
   - Created `COVERAGE_REPORT.md` for tracking test coverage
   - Created `TESTING_WORKFLOW.md` with development best practices
   - Established TDD workflow and continuous improvement process
 
 ### Documentation
+
 - **Comprehensive Development Plan** (`PLAN.md`)
   - Created detailed optimization roadmap for Numba and mypyc
   - Analyzed full codebase structure and optimization opportunities
@@ -245,12 +271,14 @@ This release represents a massive refactoring and optimization effort that has t
   - Established 4-phase execution plan with success metrics
 
 ### Fixed
-- **NumPy 2.x Compatibility** 
+
+- **NumPy 2.x Compatibility**
   - Fixed JAX import errors when using NumPy 2.x with JAX compiled for NumPy 1.x
   - Made JAX imports lazy in `gpu.py` to prevent module-level import failures
   - JAX availability is now checked only when needed, allowing graceful fallback to CPU
 
 ### Added
+
 - **Hierarchical Processing Optimization** (`hierarchical.py`)
   - Multi-resolution pyramid processing (2-5x speedup)
   - Adaptive refinement based on color differences
@@ -269,6 +297,7 @@ This release represents a massive refactoring and optimization effort that has t
   - Automatic optimization selection based on image characteristics
 
 ### Changed
+
 - **CLI Enhancements**
   - Added `--hierarchical` flag for multi-resolution processing
   - Added `--spatial_accel` flag for spatial acceleration (default: True)
@@ -304,6 +333,7 @@ This release represents a massive refactoring and optimization effort that has t
     - Pre-allocation with `np.empty()` instead of `np.zeros()`
 
 ### Changed (2025-01-15)
+
 - **CLI Enhancements**
   - Added `--gpu` flag for GPU acceleration control (default: True)
   - Added `--lut_size` parameter for LUT resolution (0=disabled, 65=recommended)
@@ -318,14 +348,16 @@ This release represents a massive refactoring and optimization effort that has t
   - Updated type hints and documentation
 
 ### Performance Improvements (2025-01-15)
+
 - Fused kernel reduces memory traffic by ~80%
 - GPU acceleration provides 10-100x speedup on compatible hardware
 - 3D LUT provides 5-20x speedup with near-instant cached lookups
-- Combined optimizations target <10ms for 1920×1080 on modern hardware
+- Combined optimizations target \<10ms for 1920×1080 on modern hardware
 
 ## [0.1.1] - 2025-01-14
 
 ### Added
+
 - Numba-optimized color space transformations (77-115x faster)
   - Direct matrix multiplication for sRGB ↔ Oklab conversions
   - Vectorized OKLCH ↔ Oklab batch conversions
@@ -336,12 +368,14 @@ This release represents a massive refactoring and optimization effort that has t
 - Correctness test suite for validating optimizations
 
 ### Changed
+
 - `color_engine.py` now uses Numba-optimized functions for batch RGB ↔ Oklab conversions
 - `transforms.py` uses vectorized OKLCH conversions instead of pixel-by-pixel loops
 - Eliminated ColorAide bottleneck in performance-critical paths
 - Matrix multiplication now uses manual implementation to avoid scipy dependency
 
 ### Performance Improvements
+
 - 256×256 images: 5.053s → 0.044s (114.6x faster)
 - 512×512 images: 23.274s → 0.301s (77.3x faster)
 - 2048×2048 images now process in under 4 seconds
@@ -349,6 +383,7 @@ This release represents a massive refactoring and optimization effort that has t
 ## [0.1.0] - 2025-01-14
 
 ### Added
+
 - Initial release of imgcolorshine
 - Core color transformation engine with OKLCH color space support
 - High-performance image I/O with OpenCV and PIL fallback
@@ -364,12 +399,14 @@ This release represents a massive refactoring and optimization effort that has t
 - Rich console output with progress indicators
 
 ### Changed
+
 - Migrated from Fire to Click for CLI implementation
 - Restructured codebase to use modern Python packaging (src layout)
 - Updated all modules to include proper type hints
 - Enhanced documentation with detailed docstrings
 
 ### Technical Details
+
 - Python 3.11+ required
 - Dependencies: click, coloraide, opencv-python, numpy, numba, pillow, loguru, rich
 - Modular architecture with separate modules for each concern
@@ -377,13 +414,14 @@ This release represents a massive refactoring and optimization effort that has t
 
 ### Added / Behavioural Changes
 
-- **Extended Strength Range (0-200)**  
-  The `strength` parameter for each attractor now accepts values up to **200**.  
-  
-  • **0-100** – behaves exactly as before; weight = strength × raised-cosine fall-off.  
+- **Extended Strength Range (0-200)**\
+  The `strength` parameter for each attractor now accepts values up to **200**.
+
+  • **0-100** – behaves exactly as before; weight = strength × raised-cosine fall-off.\
   • **100-200** – gradually flattens the fall-off curve. At 200 every pixel *within the tolerance radius* is pulled with full weight (duotone effect).
 
   Implementation details:
+
   - Weight computation moved to `engine._calculate_weights_percentile()`.
   - For `strength > 100` an extra factor `s_extra = (strength-100)/100` blends the fall-off value with 1.0.
   - CLI validator in `colorshine.parse_attractor()` now allows 0-200.

@@ -1,15 +1,12 @@
 # this_file: src_docs/mkdocs.yml
-
 site_name: imgcolorshine Documentation
 site_description: Transform image colors using OKLCH color attractors - a physics-inspired tool operating in perceptually uniform color space
 site_author: Adam Twardoch
 site_url: https://twardoch.github.io/imgcolorshine/
-
 # Repository
 repo_name: twardoch/imgcolorshine
 repo_url: https://github.com/twardoch/imgcolorshine
 edit_uri: edit/main/src_docs/md/
-
 # Configuration
 theme:
   name: material
@@ -60,7 +57,6 @@ theme:
     repo: fontawesome/brands/github
     edit: material/pencil
     view: material/eye
-
 # Customization
 extra:
   social:
@@ -70,7 +66,6 @@ extra:
       link: https://pypi.org/project/imgcolorshine/
   version:
     provider: mike
-
 # Extensions
 markdown_extensions:
   - abbr
@@ -110,34 +105,30 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tilde
-
 # Plugins
 plugins:
   - search:
       separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
   - minify:
       minify_html: true
-
 # Page tree
 nav:
   - Home: index.md
   - Getting Started:
-    - installation.md
-    - quickstart.md
-    - basic-usage.md
+      - installation.md
+      - quickstart.md
+      - basic-usage.md
   - User Guide:
-    - understanding-attractors.md
-    - advanced-features.md
-    - performance-optimization.md
+      - understanding-attractors.md
+      - advanced-features.md
+      - performance-optimization.md
   - Technical Reference:
-    - color-science.md
-    - api-reference.md
-    - development.md
-
+      - color-science.md
+      - api-reference.md
+      - development.md
 # Build directories
 docs_dir: md
 site_dir: ../docs
-
 # Watch additional files
 watch:
   - ../src/imgcolorshine

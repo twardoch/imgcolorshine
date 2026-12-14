@@ -45,6 +45,7 @@ imgcolorshine photo.jpg "orange;50;75"
 ```
 
 This command:
+
 - Loads `photo.jpg`
 - Creates an orange color attractor with 50% tolerance and 75% strength
 - Saves the result as `photo_colorshine.jpg`
@@ -73,6 +74,7 @@ imgcolorshine INPUT_IMAGE ATTRACTOR1 [ATTRACTOR2 ...] [OPTIONS]
 Each attractor is specified as: `"color;tolerance;strength"`
 
 - **color**: Any CSS color
+
   - Named: `"red"`, `"blue"`, `"forestgreen"`
   - Hex: `"#ff0000"`, `"#00ff00"`
   - RGB: `"rgb(255, 0, 0)"`, `"rgba(0, 255, 0, 0.5)"`
@@ -80,11 +82,13 @@ Each attractor is specified as: `"color;tolerance;strength"`
   - OKLCH: `"oklch(70% 0.2 120)"`
 
 - **tolerance** (0-100): Radius of influence
+
   - 0-20: Only very similar colors affected
   - 30-60: Moderate range of influence
   - 70-100: Broad influence across many colors
 
 - **strength** (0-200): Transformation intensity
+
   - 0-30: Subtle shifts
   - 40-70: Noticeable but natural transformations
   - 80-100: Strong pull toward attractor
@@ -92,14 +96,14 @@ Each attractor is specified as: `"color;tolerance;strength"`
 
 ### Command Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `--output-image` | PATH | Auto | Output file path |
-| `--luminance` | BOOL | true | Transform lightness channel |
-| `--saturation` | BOOL | true | Transform chroma channel |
-| `--hue` | BOOL | true | Transform hue channel |
-| `--verbose` | BOOL | false | Enable detailed logging |
-| `--threads` | INT | 0 (auto) | Number of threads to use |
+| Option           | Type | Default  | Description                 |
+| ---------------- | ---- | -------- | --------------------------- |
+| `--output-image` | PATH | Auto     | Output file path            |
+| `--luminance`    | BOOL | true     | Transform lightness channel |
+| `--saturation`   | BOOL | true     | Transform chroma channel    |
+| `--hue`          | BOOL | true     | Transform hue channel       |
+| `--verbose`      | BOOL | false    | Enable detailed logging     |
+| `--threads`      | INT  | 0 (auto) | Number of threads to use    |
 
 ### Advanced Examples
 
@@ -130,17 +134,17 @@ done
 `imgcolorshine-rs` uses a "pull" model where colors are gradually pulled toward attractors:
 
 1. **Color Space**: All operations happen in OKLCH color space
-2. **Tolerance**: Percentile-based - `tolerance=50` means the attractor influences the 50% of pixels most similar to it
-3. **Strength**: Controls the intensity of the pull (0-200)
-4. **Blending**: Multiple attractors blend using normalized weighted averages
+1. **Tolerance**: Percentile-based - `tolerance=50` means the attractor influences the 50% of pixels most similar to it
+1. **Strength**: Controls the intensity of the pull (0-200)
+1. **Blending**: Multiple attractors blend using normalized weighted averages
 
 ### The Transformation Process
 
 1. Convert image from sRGB to OKLCH
-2. Calculate attractor influence radii based on image color distribution
-3. Apply transformations with falloff curves
-4. Map results back to sRGB gamut
-5. Save the transformed image
+1. Calculate attractor influence radii based on image color distribution
+1. Apply transformations with falloff curves
+1. Map results back to sRGB gamut
+1. Save the transformed image
 
 ## Performance
 

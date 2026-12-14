@@ -5,15 +5,18 @@ This chapter covers everything you need to install and set up imgcolorshine on y
 ## System Requirements
 
 ### Python Version
+
 - **Python 3.10 or higher** is required
 - Python 3.11+ recommended for optimal performance
 
 ### Operating Systems
+
 - **Linux** (Ubuntu 20.04+, CentOS 8+, etc.)
 - **macOS** (10.15+ Catalina)
 - **Windows** (10/11)
 
 ### Hardware Requirements
+
 - **Minimum RAM:** 4GB (8GB+ recommended for large images)
 - **Storage:** 100MB for base installation
 - **GPU (Optional):** NVIDIA GPU with CUDA support for acceleration
@@ -57,22 +60,24 @@ UV is significantly faster than pip for package resolution and installation.
 ### GPU Acceleration (NVIDIA Only)
 
 For **CUDA 11.x** systems:
+
 ```bash
 pip install cupy-cuda11x
 ```
 
 For **CUDA 12.x** systems:
+
 ```bash
 pip install cupy-cuda12x
 ```
 
 !!! warning "GPU Requirements"
-    - NVIDIA GPU with compute capability 6.0+
-    - CUDA Toolkit installed on your system
-    - Compatible GPU drivers
+\- NVIDIA GPU with compute capability 6.0+
+\- CUDA Toolkit installed on your system
+\- Compatible GPU drivers
 
 !!! tip "Automatic Detection"
-    imgcolorshine automatically detects CuPy and uses GPU acceleration when available. No configuration needed!
+imgcolorshine automatically detects CuPy and uses GPU acceleration when available. No configuration needed!
 
 ### Development Dependencies
 
@@ -87,6 +92,7 @@ uv pip install -e ".[dev,test,speedups]"
 ```
 
 This includes:
+
 - **dev:** Ruff (linting/formatting), mypy (type checking)
 - **test:** pytest, coverage tools
 - **speedups:** Numba, mypyc compilation tools
@@ -102,6 +108,7 @@ imgcolorshine --help
 ```
 
 Expected output:
+
 ```
 Usage: imgcolorshine COMMAND
 
@@ -149,6 +156,7 @@ if am.gpu_available:
 #### ImportError: No module named 'imgcolorshine'
 
 **Solution:** Ensure you're in the correct Python environment
+
 ```bash
 which python
 python -m pip list | grep imgcolorshine
@@ -159,15 +167,17 @@ python -m pip list | grep imgcolorshine
 **Problem:** CuPy not found or GPU not detected
 
 **Solutions:**
+
 1. Verify NVIDIA drivers: `nvidia-smi`
-2. Check CUDA installation: `nvcc --version`
-3. Install correct CuPy version for your CUDA
+1. Check CUDA installation: `nvcc --version`
+1. Install correct CuPy version for your CUDA
 
 #### Permission Errors (Linux/macOS)
 
 **Problem:** Permission denied during installation
 
 **Solutions:**
+
 ```bash
 # Use user installation
 pip install --user imgcolorshine
@@ -184,6 +194,7 @@ pip install imgcolorshine
 **Problem:** Out of memory errors
 
 **Solutions:**
+
 - Increase system RAM
 - Use smaller tile sizes: `--tile_size=512`
 - Process images in smaller batches
@@ -193,6 +204,7 @@ pip install imgcolorshine
 #### Slow Processing
 
 **Diagnostics:**
+
 ```bash
 # Check if Numba compilation is working
 python -c "
@@ -202,6 +214,7 @@ print('Numba available:', hasattr(trans_numba, 'srgb_to_oklab_batch'))
 ```
 
 **Solutions:**
+
 - Enable GPU: ensure CuPy is installed
 - Use LUT acceleration: `--lut_size=65`
 - Try fused kernels: `--fused_kernel=True`
@@ -245,6 +258,7 @@ uv pip install imgcolorshine
 Most straightforward installation. Package managers like apt/yum may have older Python versions.
 
 **Ubuntu/Debian:**
+
 ```bash
 sudo apt update
 sudo apt install python3.11 python3.11-pip python3.11-venv
@@ -254,6 +268,7 @@ python3.11 -m pip install imgcolorshine
 ### macOS
 
 **Homebrew Python (Recommended):**
+
 ```bash
 brew install python@3.11
 python3.11 -m pip install imgcolorshine
@@ -264,6 +279,7 @@ python3.11 -m pip install imgcolorshine
 ### Windows
 
 **Command Prompt/PowerShell:**
+
 ```cmd
 pip install imgcolorshine
 ```
@@ -275,8 +291,8 @@ pip install imgcolorshine
 With imgcolorshine installed, you're ready for:
 
 1. **[Quick Start](quickstart.md)** - Your first color transformation
-2. **[Basic Usage](basic-usage.md)** - Understanding core concepts
-3. **[Performance Optimization](performance-optimization.md)** - Maximizing speed
+1. **[Basic Usage](basic-usage.md)** - Understanding core concepts
+1. **[Performance Optimization](performance-optimization.md)** - Maximizing speed
 
 ## Advanced Installation Options
 
@@ -307,4 +323,4 @@ docker run -v $(pwd):/workspace imgcolorshine shine input.jpg "blue;50;60"
 ```
 
 !!! success "Installation Complete"
-    You're now ready to transform images with imgcolorshine! Continue to [Quick Start](quickstart.md) for your first transformation.
+You're now ready to transform images with imgcolorshine! Continue to [Quick Start](quickstart.md) for your first transformation.

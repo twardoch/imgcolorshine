@@ -557,24 +557,24 @@ imgcolorshine shine INPUT_IMAGE ATTRACTOR1 [ATTRACTOR2 ...] [OPTIONS]
 
 #### Core Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `--output_image` | PATH | Auto-generated | Output file path |
-| `--luminance` | BOOL | True | Transform lightness channel |
-| `--saturation` | BOOL | True | Transform chroma channel |
-| `--hue` | BOOL | True | Transform hue channel |
-| `--verbose` | BOOL | False | Enable detailed logging |
+| Option           | Type | Default        | Description                 |
+| ---------------- | ---- | -------------- | --------------------------- |
+| `--output_image` | PATH | Auto-generated | Output file path            |
+| `--luminance`    | BOOL | True           | Transform lightness channel |
+| `--saturation`   | BOOL | True           | Transform chroma channel    |
+| `--hue`          | BOOL | True           | Transform hue channel       |
+| `--verbose`      | BOOL | False          | Enable detailed logging     |
 
 #### Performance Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `--gpu` | BOOL | True | Use GPU acceleration |
-| `--lut_size` | INT | 0 | 3D LUT size (0=disabled) |
-| `--tile_size` | INT | 1024 | Tile size for large images |
-| `--hierarchical` | BOOL | False | Multi-resolution processing |
-| `--spatial_accel` | BOOL | True | Spatial acceleration |
-| `--fused_kernel` | BOOL | False | Use fused kernels |
+| Option            | Type | Default | Description                 |
+| ----------------- | ---- | ------- | --------------------------- |
+| `--gpu`           | BOOL | True    | Use GPU acceleration        |
+| `--lut_size`      | INT  | 0       | 3D LUT size (0=disabled)    |
+| `--tile_size`     | INT  | 1024    | Tile size for large images  |
+| `--hierarchical`  | BOOL | False   | Multi-resolution processing |
+| `--spatial_accel` | BOOL | True    | Spatial acceleration        |
+| `--fused_kernel`  | BOOL | False   | Use fused kernels           |
 
 #### Examples
 
@@ -881,20 +881,24 @@ if __name__ == "__main__":
 ### Common Exceptions
 
 #### ValueError
+
 - Invalid color format
 - Parameter out of range
 - Unsupported image format
 
 #### FileNotFoundError
+
 - Input image not found
 - Output directory doesn't exist
 
 #### RuntimeError
+
 - GPU memory error
 - Processing pipeline failure
 - Numerical computation error
 
 #### MemoryError
+
 - Image too large for available RAM
 - GPU memory exhausted
 
@@ -957,8 +961,8 @@ def robust_processing(input_path, attractors, output_path):
 With the API reference mastered:
 
 1. **[Development](development.md)** - Contribute to imgcolorshine
-2. **Explore Examples** - Study the `/examples` directory in the repository
-3. **Build Applications** - Create custom tools using the API
+1. **Explore Examples** - Study the `/examples` directory in the repository
+1. **Build Applications** - Create custom tools using the API
 
 !!! tip "API Evolution"
-    The Python API follows semantic versioning. Minor version updates may add new features while maintaining backward compatibility. Check the changelog for API changes between versions.
+The Python API follows semantic versioning. Minor version updates may add new features while maintaining backward compatibility. Check the changelog for API changes between versions.

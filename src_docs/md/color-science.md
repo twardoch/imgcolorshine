@@ -43,6 +43,7 @@ graph LR
 #### Device Dependence
 
 RGB values depend on the specific display device:
+
 - Different color gamuts
 - Varying white points
 - Inconsistent color reproduction
@@ -62,16 +63,19 @@ H = Hue (0-360°)
 ```
 
 #### Lightness (L)
+
 - **Range:** 0% (black) to 100% (white)
 - **Perceptual:** Matches human brightness perception
 - **Linear:** Equal steps appear equally spaced
 
 #### Chroma (C)
+
 - **Range:** 0 (gray) to ~0.4 (maximum saturation)
 - **Meaning:** Distance from the neutral axis
 - **Practical:** Higher values = more vivid colors
 
 #### Hue (H)
+
 - **Range:** 0-360° (circular)
 - **Reference:** 0°=red, 120°=green, 240°=blue
 - **Perceptual:** Equal angular differences appear equally spaced
@@ -95,6 +99,7 @@ graph TD
 #### Mathematical Details
 
 **sRGB to Linear sRGB:**
+
 ```
 if sRGB ≤ 0.04045:
     linear = sRGB / 12.92
@@ -103,6 +108,7 @@ else:
 ```
 
 **Linear sRGB to XYZ:**
+
 ```
 [X]   [0.4124 0.3576 0.1805] [R]
 [Y] = [0.2126 0.7152 0.0722] [G]
@@ -110,6 +116,7 @@ else:
 ```
 
 **XYZ to Oklab:**
+
 ```
 l = ∛(0.8189330101 × X + 0.3618667424 × Y - 0.1288597137 × Z)
 m = ∛(0.0329845436 × X + 0.9293118715 × Y + 0.0361456387 × Z)  
@@ -121,6 +128,7 @@ b = 0.0259040371 × l + 0.7827717662 × m - 0.8086757660 × s
 ```
 
 **Oklab to OKLCH:**
+
 ```
 L = L (unchanged)
 C = √(a² + b²)
@@ -141,37 +149,25 @@ Perceptual distance (ΔE) in Oklab space uses simple Euclidean distance:
 
 #### Perceptual Thresholds
 
-| ΔE Value | Perceptual Difference |
-|----------|----------------------|
-| 0.0-1.0 | Just noticeable difference (JND) |
-| 1.0-3.0 | Perceptible difference |
-| 3.0-6.0 | Clearly visible difference |
-| 6.0+ | Large, obvious difference |
+| ΔE Value | Perceptual Difference            |
+| -------- | -------------------------------- |
+| 0.0-1.0  | Just noticeable difference (JND) |
+| 1.0-3.0  | Perceptible difference           |
+| 3.0-6.0  | Clearly visible difference       |
+| 6.0+     | Large, obvious difference        |
 
 This enables imgcolorshine's adaptive tolerance system to work consistently across all colors.
 
 ### Comparison with Other Spaces
 
 === "RGB Euclidean"
-    ```python
-    # Poor perceptual correlation
-    def rgb_distance(c1, c2):
-        return sqrt((c1[0]-c2[0])**2 + (c1[1]-c2[1])**2 + (c1[2]-c2[2])**2)
-    ```
+`python     # Poor perceptual correlation     def rgb_distance(c1, c2):         return sqrt((c1[0]-c2[0])**2 + (c1[1]-c2[1])**2 + (c1[2]-c2[2])**2)     `
 
-=== "CIE Lab ΔE*ab"
-    ```python
-    # Better than RGB, but not ideal
-    def lab_delta_e(c1, c2):
-        return sqrt((c1[0]-c2[0])**2 + (c1[1]-c2[1])**2 + (c1[2]-c2[2])**2)
-    ```
+=== "CIE Lab ΔE\*ab"
+`python     # Better than RGB, but not ideal     def lab_delta_e(c1, c2):         return sqrt((c1[0]-c2[0])**2 + (c1[1]-c2[1])**2 + (c1[2]-c2[2])**2)     `
 
 === "Oklab ΔE (Used)"
-    ```python
-    # Excellent perceptual correlation
-    def oklab_delta_e(c1, c2):
-        return sqrt((c1[0]-c2[0])**2 + (c1[1]-c2[1])**2 + (c1[2]-c2[2])**2)
-    ```
+`python     # Excellent perceptual correlation     def oklab_delta_e(c1, c2):         return sqrt((c1[0]-c2[0])**2 + (c1[1]-c2[1])**2 + (c1[2]-c2[2])**2)     `
 
 ## Gamut Mapping
 
@@ -193,10 +189,10 @@ graph TD
 imgcolorshine implements the CSS Color Module 4 gamut mapping algorithm:
 
 1. **Check Gamut:** Test if color is displayable
-2. **Preserve Lightness:** Maintain L value if possible
-3. **Preserve Hue:** Maintain H value if possible  
-4. **Reduce Chroma:** Decrease C until color is in-gamut
-5. **Optimize:** Find closest in-gamut color
+1. **Preserve Lightness:** Maintain L value if possible
+1. **Preserve Hue:** Maintain H value if possible
+1. **Reduce Chroma:** Decrease C until color is in-gamut
+1. **Optimize:** Find closest in-gamut color
 
 #### Algorithm Implementation
 
@@ -225,19 +221,25 @@ def gamut_map_oklch(L, C, H):
 ### Gamut Mapping Strategies
 
 #### Preserve Lightness and Hue
+
 Default strategy for most use cases:
+
 - Maintains color appearance
 - Natural-looking results
 - Minimal perceptual shift
 
 #### Clip to Gamut Boundary
+
 Alternative for extreme cases:
+
 - Faster computation
 - May introduce artifacts
 - Used as fallback
 
 #### Adaptive Strategies
+
 Based on color characteristics:
+
 - High-chroma colors: reduce chroma
 - Near-neutral colors: slight hue adjustment acceptable
 - Edge cases: multiple strategy testing
@@ -249,11 +251,13 @@ imgcolorshine's attractor model is inspired by gravitational physics but adapted
 ### Gravitational Analogy
 
 In physics, gravitational force follows:
+
 ```
 F = G × (m₁ × m₂) / r²
 ```
 
 imgcolorshine adapts this concept:
+
 ```
 Influence = Strength × Falloff(Distance / Tolerance)
 ```
@@ -282,31 +286,23 @@ def falloff(normalized_distance):
 #### Why Raised Cosine?
 
 1. **Smooth Transitions:** No discontinuities or sharp edges
-2. **Natural Feel:** Mimics physical phenomena like light falloff
-3. **Controllable Shape:** Single parameter controls transition character
-4. **Mathematical Properties:** Differentiable, well-behaved
+1. **Natural Feel:** Mimics physical phenomena like light falloff
+1. **Controllable Shape:** Single parameter controls transition character
+1. **Mathematical Properties:** Differentiable, well-behaved
 
 #### Comparison with Alternatives
 
 === "Linear Falloff"
-    ```python
-    falloff = 1.0 - d  # Too harsh, artificial-looking
-    ```
+`python     falloff = 1.0 - d  # Too harsh, artificial-looking     `
 
 === "Quadratic Falloff"
-    ```python
-    falloff = (1.0 - d)**2  # Too aggressive near edges
-    ```
+`python     falloff = (1.0 - d)**2  # Too aggressive near edges     `
 
 === "Gaussian Falloff"
-    ```python
-    falloff = exp(-d**2 / (2*sigma**2))  # No hard boundary
-    ```
+`python     falloff = exp(-d**2 / (2*sigma**2))  # No hard boundary     `
 
 === "Raised Cosine (Used)"
-    ```python
-    falloff = 0.5 * (cos(d * π) + 1.0)  # Optimal balance
-    ```
+`python     falloff = 0.5 * (cos(d * π) + 1.0)  # Optimal balance     `
 
 ### Extended Strength Mathematics
 
@@ -391,6 +387,7 @@ imgcolorshine implements several techniques to ensure numerical accuracy.
 ### Floating-Point Considerations
 
 #### Precision Management
+
 - **64-bit arithmetic:** For all color space conversions
 - **32-bit processing:** For performance-critical kernels where appropriate
 - **Range checking:** Prevent overflow/underflow conditions
@@ -412,6 +409,7 @@ def safe_sqrt(value):
 ### Color Space Boundary Conditions
 
 #### Chroma Limits
+
 ```python
 def clamp_chroma(C):
     """Ensure chroma stays within physically meaningful bounds"""
@@ -419,6 +417,7 @@ def clamp_chroma(C):
 ```
 
 #### Lightness Bounds
+
 ```python
 def clamp_lightness(L):
     """Ensure lightness stays within 0-100% range"""
@@ -426,6 +425,7 @@ def clamp_lightness(L):
 ```
 
 #### Hue Normalization
+
 ```python
 def normalize_hue(H):
     """Normalize hue to 0-360° range"""
@@ -541,17 +541,19 @@ The choice of OKLCH color space has performance considerations.
 
 ### Computational Complexity
 
-| Operation | RGB | OKLCH | Performance Impact |
-|-----------|-----|-------|-------------------|
-| Distance calculation | O(1) | O(1) | No difference |
-| Color space conversion | - | O(1) | Additional overhead |
-| Gamut mapping | N/A | O(log n) | Binary search |
-| Hue blending | N/A | O(1) | Trigonometric functions |
+| Operation              | RGB  | OKLCH    | Performance Impact      |
+| ---------------------- | ---- | -------- | ----------------------- |
+| Distance calculation   | O(1) | O(1)     | No difference           |
+| Color space conversion | -    | O(1)     | Additional overhead     |
+| Gamut mapping          | N/A  | O(log n) | Binary search           |
+| Hue blending           | N/A  | O(1)     | Trigonometric functions |
 
 ### Optimization Strategies
 
 #### Vectorization
+
 Process multiple pixels simultaneously:
+
 ```python
 # Instead of pixel-by-pixel
 for pixel in pixels:
@@ -562,7 +564,9 @@ results = convert_srgb_to_oklch_batch(pixels)
 ```
 
 #### Lookup Tables
+
 Pre-compute conversions for repeated use:
+
 ```python
 # Build conversion LUT
 lut = build_srgb_to_oklch_lut(size=65)
@@ -572,7 +576,9 @@ oklch_color = lut.interpolate(srgb_color)
 ```
 
 #### GPU Acceleration
+
 Parallel processing on GPU:
+
 ```python
 # Transfer to GPU memory
 gpu_pixels = cupy.asarray(pixels)
@@ -591,13 +597,17 @@ The color science field continues evolving, and imgcolorshine is designed to ada
 ### Emerging Color Spaces
 
 #### Jzazbz
+
 Newer perceptually uniform space with improved performance:
+
 - Better handling of bright colors
 - Improved blue-yellow uniformity
 - Potential future integration
 
 #### ICTCp
+
 Broadcast industry standard:
+
 - Optimized for HDR content
 - Better chroma uniformity
 - Possible HDR workflow support
@@ -605,6 +615,7 @@ Broadcast industry standard:
 ### HDR and Wide Gamut Support
 
 Future versions may support:
+
 - HDR (High Dynamic Range) processing
 - Wide gamut displays (P3, Rec.2020)
 - Extended OKLCH ranges
@@ -612,6 +623,7 @@ Future versions may support:
 ### Machine Learning Integration
 
 Potential AI-assisted features:
+
 - Perceptual quality metrics
 - Automatic attractor suggestion
 - Content-aware parameter tuning
@@ -621,8 +633,8 @@ Potential AI-assisted features:
 With color science understanding:
 
 1. **[API Reference](api-reference.md)** - Programmatic access to color functions
-2. **[Development](development.md)** - Contribute to color science improvements
-3. **Advanced Research** - Explore cutting-edge color technology
+1. **[Development](development.md)** - Contribute to color science improvements
+1. **Advanced Research** - Explore cutting-edge color technology
 
 !!! note "Mathematical Precision"
-    All color science calculations in imgcolorshine are implemented with careful attention to numerical stability and perceptual accuracy. The choice of OKLCH enables both intuitive parameter control and mathematically sound transformations.
+All color science calculations in imgcolorshine are implemented with careful attention to numerical stability and perceptual accuracy. The choice of OKLCH enables both intuitive parameter control and mathematically sound transformations.

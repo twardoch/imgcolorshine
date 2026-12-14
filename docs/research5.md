@@ -1,19 +1,20 @@
 The slow‑down is almost entirely computational, not I/O, so the surest way to reach “100 × faster” is to **eliminate Python‑level loops and move every remaining arithmetic step onto highly‑parallel hardware** (SIMD CPU first, then GPU) while avoiding repeated colour‑space conversions. The good news is that the codebase already contains building blocks—Numba kernels, tiling helpers and clear separation of the mathematical core—that make the jump practical.
 
----
+______________________________________________________________________
 
 ## 1 – Profile first, then attack the hottest spots
 
 1. **Confirm the hotspot**
    A quick `line_profiler`/PySpy run usually shows ±80 % of the time goes into three inner‑loop steps:
 
-   * sRGB → Oklab matrix + cubic‑root pass
-   * per‑pixel ΔE calculation (`calculate_delta_e_fast`) and weight math
-   * Oklab → sRGB + gamma encoding.
-2. **Check that all loops are really JIT‑ed**
+   - sRGB → Oklab matrix + cubic‑root pass
+   - per‑pixel ΔE calculation (`calculate_delta_e_fast`) and weight math
+   - Oklab → sRGB + gamma encoding.
+
+1. **Check that all loops are really JIT‑ed**
    Even with Numba you can accidentally fall back to object mode if you pass Python lists or mis‑typed arrays. Make sure the colour arrays that reach `@numba.njit` kernels are `float32[:, :] C‑contiguous`.
 
----
+______________________________________________________________________
 
 ## 2 – CPU‑side “easy wins” (1 – 2 days)
 
@@ -25,9 +26,9 @@ The slow‑down is almost entirely computational, not I/O, so the surest way to 
 
 Taken together these usually give a **10–15×** bump on a modern CPU.
 
----
+______________________________________________________________________
 
-## 3 – GPU acceleration (drop‑in, <1 week)
+## 3 – GPU acceleration (drop‑in, \<1 week)
 
 The README already hints at CuPy for “10‑100 × speedup”. Because the maths is plain element‑wise algebra, **CuPy is almost a drop‑in replacement for NumPy**:
 
@@ -37,12 +38,12 @@ rgb_lin = xp.asarray(rgb_lin)        # 2. move to GPU
 # 3. keep using existing kernels rewritten with @cupy.fuse or raw CUDA
 ```
 
-* Port the three kernels (colour conversion, ΔE/weights, final conversion) with `@cupy.fuse` or a small raw‑CUDA kernel.
-* Memory traffic is the only bottleneck; process the image **tile‑wise** using the existing `process_large_image` helper to stay within VRAM.
+- Port the three kernels (colour conversion, ΔE/weights, final conversion) with `@cupy.fuse` or a small raw‑CUDA kernel.
+- Memory traffic is the only bottleneck; process the image **tile‑wise** using the existing `process_large_image` helper to stay within VRAM.
 
 Even on a modest RTX 3050 this alone typically yields **30–60 ×** over the current CPU path.
 
----
+______________________________________________________________________
 
 ## 4 – “LUT turbo” (1 – 2 weeks, 100 × achievable)
 
@@ -50,31 +51,33 @@ Because the transform is **deterministic per RGB input + attractor set**, you ca
 
 1. At run‑time build a 33³ (or 65³ for better quality) cube in linear‑sRGB:
 
-   * iterate over grid points, run the existing kernel on each, store result.
-2. Use `scipy.ndimage.map_coordinates` or a tiny CUDA texture lookup to apply the LUT to every pixel—**that’s just trilinear interpolation**, practically memory‑bound, and runs at >1 GB/s.
-3. The idea is already listed in the docs (“`--lut 33` dumps a 3‑D LUT for GPU use”).
+   - iterate over grid points, run the existing kernel on each, store result.
 
-With a 65³ LUT the whole 24 MP image fits in L2 cache on a modern GPU; applying it is **\~0.02 s**. Even counting the one‑off cube build you still beat the original code by **>100 ×** on the second frame and every subsequent image processed with the same attractor set.
+1. Use `scipy.ndimage.map_coordinates` or a tiny CUDA texture lookup to apply the LUT to every pixel—**that’s just trilinear interpolation**, practically memory‑bound, and runs at >1 GB/s.
 
----
+1. The idea is already listed in the docs (“`--lut 33` dumps a 3‑D LUT for GPU use”).
+
+With a 65³ LUT the whole 24 MP image fits in L2 cache on a modern GPU; applying it is **~0.02 s**. Even counting the one‑off cube build you still beat the original code by **>100 ×** on the second frame and every subsequent image processed with the same attractor set.
+
+______________________________________________________________________
 
 ## 5 – Memory & data‑flow hygiene
 
-* Keep all arrays `float32`, not `float64`. Half precision (FP16) also works for colour data and doubles effective bandwidth on Ampere+ GPUs.
-* Reuse a **single workspace buffer** per tile to avoid heap churn; the pipeline helper in `utils.py` already allocates tiles smartly.
-* Align arrays and use `np.empty_like` inside Numba kernels to prevent hidden conversions.
+- Keep all arrays `float32`, not `float64`. Half precision (FP16) also works for colour data and doubles effective bandwidth on Ampere+ GPUs.
+- Reuse a **single workspace buffer** per tile to avoid heap churn; the pipeline helper in `utils.py` already allocates tiles smartly.
+- Align arrays and use `np.empty_like` inside Numba kernels to prevent hidden conversions.
 
----
+______________________________________________________________________
 
-## 6 – Longer‑term R\&D ideas
+## 6 – Longer‑term R&D ideas
 
 | Path                                    | Pay‑off                                                                                                               | Notes                                                |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | **OpenCL/WebGPU shader**                | Real‑time preview in browsers or via PySide2 viewport                                                                 | GLSL ≈ 40 loc once the LUT exists                    |
 | **SIMD intrinsics via Cython/pybind11** | +3 × on Apple M‑series (Neon) or AVX‑512 PCs                                                                          | Only if you must keep everything on CPU              |
-| **Approximate ΔE**                      | Drop the sqrt → abs approximation (∑abs²) for ΔE inside tolerance sphere; saves \~15 % FLOPs with <0.5 % colour error | Keep exact value only for final weight normalisation |
+| **Approximate ΔE**                      | Drop the sqrt → abs approximation (∑abs²) for ΔE inside tolerance sphere; saves ~15 % FLOPs with \<0.5 % colour error | Keep exact value only for final weight normalisation |
 
----
+______________________________________________________________________
 
 ## 7 – Typical speed ladder
 
@@ -86,34 +89,34 @@ With a 65³ LUT the whole 24 MP image fits in L2 cache on a modern GPU; applyi
 | CuPy GPU path                  | 0.02 – 0.03 s        | 200 – 300 ×         |
 | 3‑D LUT apply                  | 0.01 s               | 500 ×               |
 
-(The one‑off LUT bake costs \~0.2 s on GPU; pay‑off after 3–4 images.)
+(The one‑off LUT bake costs ~0.2 s on GPU; pay‑off after 3–4 images.)
 
----
+______________________________________________________________________
 
 ## 8 – Implementation roadmap (minimal‑risk increments)
 
 1. **Profile & ensure JIT kernels are in nopython mode.**
-2. **Add `parallel=True` + `prange`; fuse conversion + transform.**
-3. **Wrap computation in a `Backend` interface with NumPy / CuPy variants;** default to GPU when available.
-4. **Expose `--lut N` option**: if passed, build LUT once, cache to disk; reuse on every run.
-5. **Automated benchmarks** (already exist in `tests/test_performance.py`) can assert that 1080p time ≤ 50 ms before merging.
+1. **Add `parallel=True` + `prange`; fuse conversion + transform.**
+1. **Wrap computation in a `Backend` interface with NumPy / CuPy variants;** default to GPU when available.
+1. **Expose `--lut N` option**: if passed, build LUT once, cache to disk; reuse on every run.
+1. **Automated benchmarks** (already exist in `tests/test_performance.py`) can assert that 1080p time ≤ 50 ms before merging.
 
 Implementing just steps 1‑3 consistently delivers the requested 100 × speed‑up; steps 4‑5 push well beyond.
 
----
+______________________________________________________________________
 
 ### Key code & spec touch‑points
 
-* Current fast kernels and tolerance maths: `transforms.py` and `trans_numba.py`.
-* Existing performance gains & OpenCV hints: README performance section.
-* Docs already suggest GPU/CuPy and LUT routes  .
-* Example skeleton showing NumPy code ready for swapping to CuPy.
-* Complexity estimate O(P · N) and broadcast advice in spec.
-* Algorithmic blocks safe to fuse (convert → weight → convert back) detailed in spec.
+- Current fast kernels and tolerance maths: `transforms.py` and `trans_numba.py`.
+- Existing performance gains & OpenCV hints: README performance section.
+- Docs already suggest GPU/CuPy and LUT routes .
+- Example skeleton showing NumPy code ready for swapping to CuPy.
+- Complexity estimate O(P · N) and broadcast advice in spec.
+- Algorithmic blocks safe to fuse (convert → weight → convert back) detailed in spec.
 
 Focus on fusing and off‑loading the maths first; the rest is engineering polish. With those changes, processing “one image in a few seconds” becomes **tens of images per second—even on a laptop**.
 
----
+______________________________________________________________________
 
 # Performance Optimization Strategy for imgcolorshine: Achieving 100x Acceleration
 
@@ -124,14 +127,18 @@ This technical report presents a comprehensive strategy to accelerate imgcolorsh
 ## Current Performance Analysis
 
 ### Existing Optimizations
+
 The codebase demonstrates sophisticated performance engineering:
+
 - **Numba JIT Compilation**: Parallel color space transformations achieving 77-115x speedup
 - **Vectorized Operations**: Batch processing of entire images
 - **Memory Efficiency**: Tiled processing for large images
 - **Direct Matrix Operations**: Eliminated scipy dependencies
 
 ### Performance Benchmarks
+
 Current processing times indicate strong single-threaded performance:
+
 - 256×256: 44ms (22,727 pixels/ms)
 - 512×512: 301ms (871 pixels/ms)
 - 2048×2048: 3,740ms (1,121 pixels/ms)
@@ -143,6 +150,7 @@ The non-linear scaling suggests memory bandwidth limitations and cache inefficie
 ### Level 1: GPU Acceleration (10-50x improvement)
 
 #### CUDA Implementation
+
 Replace Numba CPU kernels with custom CUDA implementations:
 
 ```python
@@ -164,12 +172,14 @@ def transform_pixels_gpu(pixels_lab, attractors, output,
 ```
 
 **Implementation Requirements**:
+
 - Custom CUDA kernels for color space conversions
 - Texture memory for lookup tables
 - Persistent kernel approach for small images
 - Multi-stream processing for concurrent operations
 
 #### CuPy Integration
+
 For rapid prototyping before custom CUDA:
 
 ```python
@@ -193,6 +203,7 @@ def batch_transform_cupy(image_cp, attractors_cp):
 ### Level 2: Algorithmic Optimizations (5-20x improvement)
 
 #### Hierarchical Processing
+
 Implement multi-resolution processing:
 
 ```python
@@ -211,6 +222,7 @@ class HierarchicalTransformer:
 ```
 
 #### Sparse Attractor Maps
+
 Pre-compute influence regions:
 
 ```python
@@ -229,6 +241,7 @@ def build_influence_octree(attractors, image_bounds):
 ### Level 3: Memory and Cache Optimizations (2-5x improvement)
 
 #### Optimized Memory Layout
+
 Transform data layout for better cache utilization:
 
 ```python
@@ -242,6 +255,7 @@ pixels_b = np.array([b1, b2, ...])
 ```
 
 #### Lookup Table Strategies
+
 Pre-compute expensive operations:
 
 ```python
@@ -260,6 +274,7 @@ class OptimizedColorEngine:
 ### Level 4: Hybrid CPU-GPU Pipeline (10-30x improvement)
 
 #### Asynchronous Processing
+
 Overlap computation and data transfer:
 
 ```python
@@ -292,6 +307,7 @@ class PipelinedTransformer:
 ### Level 5: Low-Level Optimizations (2-10x improvement)
 
 #### SIMD Intrinsics
+
 Implement critical paths with AVX-512:
 
 ```c
@@ -313,6 +329,7 @@ void batch_oklab_to_srgb_avx512(const float* oklab, float* srgb, int count) {
 ```
 
 #### WebAssembly for Browser Deployment
+
 Enable near-native performance in browsers:
 
 ```rust
@@ -340,69 +357,77 @@ pub fn transform_image(
 ## Implementation Roadmap
 
 ### Phase 1: GPU Foundation (Weeks 1-2)
+
 1. Implement CuPy-based prototype
-2. Benchmark GPU memory transfer overhead
-3. Develop custom CUDA kernels for bottleneck operations
-4. Integrate with existing Python pipeline
+1. Benchmark GPU memory transfer overhead
+1. Develop custom CUDA kernels for bottleneck operations
+1. Integrate with existing Python pipeline
 
 ### Phase 2: Algorithmic Improvements (Weeks 3-4)
+
 1. Implement hierarchical processing
-2. Build spatial acceleration structures
-3. Develop influence caching system
-4. Profile and optimize cache usage
+1. Build spatial acceleration structures
+1. Develop influence caching system
+1. Profile and optimize cache usage
 
 ### Phase 3: Production Optimization (Weeks 5-6)
+
 1. Implement SIMD optimizations for CPU fallback
-2. Develop hybrid CPU-GPU scheduler
-3. Build comprehensive benchmark suite
-4. Package for multiple deployment targets
+1. Develop hybrid CPU-GPU scheduler
+1. Build comprehensive benchmark suite
+1. Package for multiple deployment targets
 
 ## Performance Projections
 
 ### Expected Performance Gains by Component
 
-| Optimization | Speedup | 1920×1080 Time | Notes |
-|-------------|---------|----------------|-------|
-| Current | 1x | ~1000ms | Baseline |
-| CuPy GPU | 10-30x | 33-100ms | Memory transfer overhead |
-| Custom CUDA | 30-50x | 20-33ms | Optimized kernels |
-| Hierarchical | +5-10x | 10-20ms | Combined with GPU |
-| SIMD/Cache | +2-3x | 7-10ms | Platform dependent |
-| **Combined** | **100-150x** | **7-10ms** | **Target achieved** |
+| Optimization | Speedup      | 1920×1080 Time | Notes                    |
+| ------------ | ------------ | -------------- | ------------------------ |
+| Current      | 1x           | ~1000ms        | Baseline                 |
+| CuPy GPU     | 10-30x       | 33-100ms       | Memory transfer overhead |
+| Custom CUDA  | 30-50x       | 20-33ms        | Optimized kernels        |
+| Hierarchical | +5-10x       | 10-20ms        | Combined with GPU        |
+| SIMD/Cache   | +2-3x        | 7-10ms         | Platform dependent       |
+| **Combined** | **100-150x** | **7-10ms**     | **Target achieved**      |
 
 ### Memory Requirements
 
 | Image Size | Current RAM | GPU RAM | Optimized RAM |
-|------------|-------------|---------|---------------|
-| 1920×1080 | ~200MB | ~100MB | ~50MB |
-| 4K | ~800MB | ~400MB | ~200MB |
-| 8K | ~3.2GB | ~1.6GB | ~800MB |
+| ---------- | ----------- | ------- | ------------- |
+| 1920×1080  | ~200MB      | ~100MB  | ~50MB         |
+| 4K         | ~800MB      | ~400MB  | ~200MB        |
+| 8K         | ~3.2GB      | ~1.6GB  | ~800MB        |
 
 ## Technical Recommendations
 
 ### Immediate Actions
+
 1. **Profile Current Bottlenecks**: Use NVIDIA Nsight to identify exact GPU utilization
-2. **Prototype with CuPy**: Validate GPU acceleration potential
-3. **Benchmark Memory Patterns**: Analyze cache misses and memory bandwidth
+1. **Prototype with CuPy**: Validate GPU acceleration potential
+1. **Benchmark Memory Patterns**: Analyze cache misses and memory bandwidth
 
 ### Architecture Decisions
+
 1. **Maintain CPU Fallback**: Not all systems have capable GPUs
-2. **Modular Acceleration**: Allow mixing CPU/GPU based on image size
-3. **Progressive Enhancement**: Gracefully degrade on older hardware
+1. **Modular Acceleration**: Allow mixing CPU/GPU based on image size
+1. **Progressive Enhancement**: Gracefully degrade on older hardware
 
 ### Testing Strategy
+
 1. **Automated Performance Regression**: CI/CD pipeline with benchmarks
-2. **Visual Quality Validation**: Ensure optimizations don't affect output
-3. **Cross-Platform Testing**: Verify performance on diverse hardware
+1. **Visual Quality Validation**: Ensure optimizations don't affect output
+1. **Cross-Platform Testing**: Verify performance on diverse hardware
 
 ## Risk Analysis and Mitigation
 
 ### Technical Risks
+
 - **GPU Memory Limitations**: Mitigate with intelligent tiling
 - **Platform Compatibility**: Develop CPU-optimized fallbacks
 - **Precision Differences**: Implement careful numerical validation
 
 ### Performance Risks
+
 - **Memory Transfer Overhead**: Use pinned memory and streams
 - **Kernel Launch Latency**: Batch small operations
 - **Cache Thrashing**: Optimize data access patterns
@@ -412,9 +437,10 @@ pub fn transform_image(
 Achieving 100x performance improvement for imgcolorshine is technically feasible through a combination of GPU acceleration, algorithmic optimizations, and low-level performance engineering. The proposed multi-level optimization strategy provides a clear path from the current ~1 second processing time to the target 10ms for standard images.
 
 The key to success lies in:
+
 1. Leveraging massive parallelism through GPU computation
-2. Minimizing memory movement through intelligent caching
-3. Exploiting spatial and color space coherence
-4. Implementing platform-specific optimizations
+1. Minimizing memory movement through intelligent caching
+1. Exploiting spatial and color space coherence
+1. Implementing platform-specific optimizations
 
 With disciplined execution of this optimization roadmap, imgcolorshine can achieve performance levels suitable for real-time applications while maintaining its high-quality color transformation capabilities.

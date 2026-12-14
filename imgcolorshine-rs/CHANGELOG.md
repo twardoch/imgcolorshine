@@ -5,6 +5,7 @@ All notable changes to imgcolorshine-rs will be documented in this file.
 ## [0.1.0] - 2025-07-29
 
 ### Added
+
 - Initial Rust port of imgcolorshine with core modules
 - Core color engine with OKLCH color space support
 - Color attractor system for physics-inspired transformations
@@ -23,6 +24,7 @@ All notable changes to imgcolorshine-rs will be documented in this file.
 - JPEG image format support
 
 ### Fixed
+
 - Resolved compilation error with jpeg-decoder and --check-cfg flag
 - Fixed import errors in transform module
 - Fixed TransformSettings visibility issues
@@ -31,6 +33,7 @@ All notable changes to imgcolorshine-rs will be documented in this file.
 - Added missing JPEG support in image crate dependencies
 
 ### Technical
+
 - Set up Rust project structure with proper module organization
 - Configured dependencies including image, palette, clap, and others
 - Added rust-toolchain.toml for stable Rust version
@@ -39,6 +42,7 @@ All notable changes to imgcolorshine-rs will be documented in this file.
 - Application successfully processes images with color attractors
 
 ### Current Capabilities
+
 - Load images in multiple formats (JPEG, PNG, WebP, TIFF, etc.)
 - Transform colors using OKLCH color attractors
 - Support multiple attractors with blending

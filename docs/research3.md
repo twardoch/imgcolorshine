@@ -1,17 +1,16 @@
-
 # Task 3
 
-Read the above proposals for Task 1 and Task 2. Think hard, consult additional web and llm resources. 
+Read the above proposals for Task 1 and Task 2. Think hard, consult additional web and llm resources.
 
-Distill the most promising and best approaches into one solid unified detailed proposal. 
+Distill the most promising and best approaches into one solid unified detailed proposal.
 
-Then make a detailed research for Python tools and libraries, and for fast and efficient methods to implement the proposal. 
+Then make a detailed research for Python tools and libraries, and for fast and efficient methods to implement the proposal.
 
 Write the final spec. The spec needs to be written in a way that is easy to understand and easy to use. A senior developer should be able to read it, understand it, and implement the tool based on the spec.
 
-Then write a detailed implementation plan. 
+Then write a detailed implementation plan.
 
-Review the spec and plan, and refine it. Think hard, consult additional web and llm resources. 
+Review the spec and plan, and refine it. Think hard, consult additional web and llm resources.
 
 # Report
 
@@ -22,6 +21,7 @@ Review the spec and plan, and refine it. Think hard, consult additional web and 
 Based on comprehensive research of Python libraries and implementation methods for OKLCH color transformation, here are the definitive technology choices:
 
 **Core Stack:**
+
 - **Color Library**: ColorAide (best OKLCH support, CSS parsing, intuitive API)
 - **Image I/O**: OpenCV (4x faster than PIL for PNG operations)
 - **Computation**: NumPy + Numba (5-25x speedup for custom algorithms)
@@ -31,6 +31,7 @@ Based on comprehensive research of Python libraries and implementation methods f
 ## 2. Complete Implementation Blueprint
 
 ### 2.1. Project Structure
+
 ```
 imgcolorshine/
 ├── cli.py           # Click-based CLI interface
@@ -43,6 +44,7 @@ imgcolorshine/
 ```
 
 ### 2.2. Core Dependencies
+
 ```python
 # requirements.txt
 coloraide>=3.0     # OKLCH support & CSS parsing
@@ -59,6 +61,7 @@ cupy>=12.0        # GPU acceleration
 ### 2.3. Essential Implementation Code
 
 **Color Engine (color_engine.py)**
+
 ```python
 from coloraide import Color
 import numpy as np
@@ -98,6 +101,7 @@ class OKLCHEngine:
 ```
 
 **High-Performance Transform (transforms.py)**
+
 ```python
 from numba import jit, prange
 import numpy as np
@@ -132,6 +136,7 @@ def interpolate_hue(h1, h2, t):
 ```
 
 **Optimized I/O (image_io.py)**
+
 ```python
 import cv2
 import numpy as np
@@ -171,6 +176,7 @@ class ImageProcessor:
 ```
 
 **CLI Interface (cli.py)**
+
 ```python
 import click
 from pathlib import Path
@@ -209,6 +215,7 @@ def colorshine(input, output, target_color, falloff, radius,
 ### 2.4. Critical Implementation Details
 
 **Gamma-Correct Pipeline**
+
 ```python
 def process_with_gamma_correction(image_srgb):
     # 1. Linearize sRGB (remove gamma)
@@ -236,6 +243,7 @@ def process_with_gamma_correction(image_srgb):
 ```
 
 **Vectorized Falloff Functions**
+
 ```python
 def generate_falloff_map(shape, center, radius, falloff_type='cosine'):
     """Generate 2D falloff map for entire image"""
@@ -254,12 +262,14 @@ def generate_falloff_map(shape, center, radius, falloff_type='cosine'):
 ### 2.5. Performance Optimization Checklist
 
 ✓ **Use lookup tables** for expensive operations:
+
 ```python
 # Pre-compute sRGB linearization LUT
 SRGB_LINEAR_LUT = np.array([srgb_to_linear(i/255.0) for i in range(256)])
 ```
 
 ✓ **Implement caching** for repeated conversions:
+
 ```python
 from functools import lru_cache
 
@@ -269,6 +279,7 @@ def cached_color_parse(color_string):
 ```
 
 ✓ **Profile critical paths**:
+
 ```python
 # Use line_profiler on hot functions
 @profile
@@ -333,17 +344,17 @@ imgcolorshine raw.tiff processed.tiff \
 ### 2.8. Common Pitfall Solutions
 
 1. **Out-of-gamut colors**: Always use CSS4 gamut mapping
-2. **Memory issues**: Automatic tiling for images >100MB
-3. **Hue interpolation**: Proper circular interpolation implemented
-4. **Performance**: Numba JIT compilation caches after first run
-5. **Color accuracy**: Roundtrip tests ensure <1e-6 error
+1. **Memory issues**: Automatic tiling for images >100MB
+1. **Hue interpolation**: Proper circular interpolation implemented
+1. **Performance**: Numba JIT compilation caches after first run
+1. **Color accuracy**: Roundtrip tests ensure \<1e-6 error
 
 ## 3. Final Recommendations
 
 1. **Start with**: ColorAide + OpenCV + NumPy base implementation
-2. **Add Numba**: For 5-25x speedup on color transformations
-3. **Consider CuPy**: Only for batch processing or very large images
-4. **Test thoroughly**: Use provided test suite for accuracy validation
-5. **Profile early**: Identify bottlenecks before optimizing
+1. **Add Numba**: For 5-25x speedup on color transformations
+1. **Consider CuPy**: Only for batch processing or very large images
+1. **Test thoroughly**: Use provided test suite for accuracy validation
+1. **Profile early**: Identify bottlenecks before optimizing
 
 This research provides everything needed to build a professional-grade OKLCH color transformation tool with modern Python libraries, optimal performance, and robust error handling.

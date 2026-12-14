@@ -96,20 +96,24 @@ imgcolorshine/
 #### Core Modules (fast_mypyc/)
 
 **engine.py**
+
 - `OKLCHEngine`: Color space conversions and parsing
 - `Attractor`: Color attractor representation
 - `ColorTransformer`: Main transformation pipeline
 
 **colorshine.py**
+
 - `process_image()`: High-level API function
 - LUT management and caching
 - Processing orchestration
 
 **gamut.py**
+
 - `GamutMapper`: CSS Color Module 4 compliant mapping
 - Perceptual gamut boundary detection
 
 **io.py**
+
 - `ImageProcessor`: Image loading/saving
 - Format detection and conversion
 - Bit depth management
@@ -117,16 +121,19 @@ imgcolorshine/
 #### Performance Modules (fast_numba/)
 
 **trans_numba.py**
+
 - JIT-compiled color space conversions
 - Batch processing optimizations
 - Memory-efficient algorithms
 
 **engine_numba.py**
+
 - Numba transformation kernels
 - Distance calculation optimizations
 - Falloff function computations
 
 **gamut_numba.py**
+
 - High-performance gamut mapping
 - Binary search algorithms
 - Vectorized boundary testing
@@ -134,6 +141,7 @@ imgcolorshine/
 #### GPU Support
 
 **gpu.py**
+
 - `ArrayModule`: CPU/GPU abstraction
 - Memory management utilities
 - Device detection and selection
@@ -141,32 +149,42 @@ imgcolorshine/
 ### Design Principles
 
 #### 1. Modular Architecture
+
 Clear separation of concerns:
+
 - Color science ↔ Performance optimization
 - Core algorithms ↔ I/O and UI
 - CPU ↔ GPU implementations
 
 #### 2. Multiple Optimization Paths
+
 Graceful fallback chain:
+
 ```
 GPU (CuPy) → LUT → Numba → Pure Python
 ```
 
 #### 3. Type Safety
+
 Comprehensive type hints for:
+
 - API clarity
 - IDE support
 - Static analysis
 
 #### 4. Performance First
+
 Optimization strategies:
+
 - Vectorized operations
 - JIT compilation
 - Memory efficiency
 - Spatial acceleration
 
 #### 5. Extensibility
+
 Extension points for:
+
 - New color spaces
 - Custom attractors
 - Alternative algorithms
@@ -177,6 +195,7 @@ Extension points for:
 ### Test Organization
 
 #### Unit Tests
+
 ```bash
 # Run all unit tests
 python -m pytest tests/ -v
@@ -189,6 +208,7 @@ python -m pytest tests/ --cov=src/imgcolorshine --cov-report=html
 ```
 
 #### Performance Tests
+
 ```bash
 # Benchmark processing times
 python -m pytest tests/test_performance.py -v
@@ -198,6 +218,7 @@ python -m pytest tests/test_performance.py::test_memory_usage -v
 ```
 
 #### Property-Based Tests
+
 Using Hypothesis for robust testing:
 
 ```python
@@ -286,11 +307,11 @@ class Test[Component]:
 #### Testing Guidelines
 
 1. **Test at multiple levels**: unit, integration, system
-2. **Use property-based testing** for mathematical functions
-3. **Test error conditions** and edge cases
-4. **Benchmark performance** regressions
-5. **Test GPU and CPU paths** separately
-6. **Mock external dependencies** when needed
+1. **Use property-based testing** for mathematical functions
+1. **Test error conditions** and edge cases
+1. **Benchmark performance** regressions
+1. **Test GPU and CPU paths** separately
+1. **Mock external dependencies** when needed
 
 ## Code Quality Tools
 
@@ -315,6 +336,7 @@ ruff check --show-source src/
 #### Ruff Configuration
 
 In `pyproject.toml`:
+
 ```toml
 [tool.ruff]
 target-version = "py310"
@@ -357,10 +379,10 @@ mypy src/imgcolorshine/ --html-report mypy_report/
 #### Type Checking Guidelines
 
 1. **Use precise types**: Prefer `np.ndarray` over `Any`
-2. **Annotate function signatures**: All public functions must have types
-3. **Use generics** where appropriate: `list[str]` vs `list`
-4. **Handle optional types**: Use `Union` or `|` for multiple types
-5. **Document complex types**: Use `TypeAlias` for readability
+1. **Annotate function signatures**: All public functions must have types
+1. **Use generics** where appropriate: `list[str]` vs `list`
+1. **Handle optional types**: Use `Union` or `|` for multiple types
+1. **Document complex types**: Use `TypeAlias` for readability
 
 ```python
 from typing import TypeAlias
@@ -396,6 +418,7 @@ pre-commit run --all-files
 ```
 
 Configuration in `.pre-commit-config.yaml`:
+
 ```yaml
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
@@ -611,11 +634,11 @@ def use_custom_kernel(data: cp.ndarray) -> cp.ndarray:
 ### Contribution Workflow
 
 1. **Fork the repository** on GitHub
-2. **Create feature branch** from main
-3. **Make changes** following coding standards
-4. **Add tests** for new functionality
-5. **Update documentation** as needed
-6. **Submit pull request** with clear description
+1. **Create feature branch** from main
+1. **Make changes** following coding standards
+1. **Add tests** for new functionality
+1. **Update documentation** as needed
+1. **Submit pull request** with clear description
 
 ### Pull Request Process
 
@@ -668,21 +691,25 @@ Brief description of the changes and motivation.
 #### High-Priority Areas
 
 1. **Performance Optimization**
+
    - New Numba kernels
    - GPU algorithm improvements
    - Memory usage reduction
 
-2. **Color Science**
+1. **Color Science**
+
    - Additional color spaces
    - Improved gamut mapping
    - Perceptual metrics
 
-3. **Usability**
+1. **Usability**
+
    - Better error messages
    - Progress reporting
    - Configuration management
 
-4. **Platform Support**
+1. **Platform Support**
+
    - macOS Metal acceleration
    - AMD GPU support
    - ARM optimization
@@ -690,6 +717,7 @@ Brief description of the changes and motivation.
 #### Feature Requests
 
 Common requests from users:
+
 - HDR image support
 - Video processing capabilities
 - Real-time preview modes
@@ -932,14 +960,14 @@ mkdocs gh-deploy
 ### Documentation Guidelines
 
 1. **Write for users first**: Prioritize user needs over technical details
-2. **Include examples**: Every concept should have working examples
-3. **Test code snippets**: Ensure all examples actually work
-4. **Use consistent formatting**: Follow established patterns
-5. **Update with changes**: Keep docs in sync with code
+1. **Include examples**: Every concept should have working examples
+1. **Test code snippets**: Ensure all examples actually work
+1. **Use consistent formatting**: Follow established patterns
+1. **Update with changes**: Keep docs in sync with code
 
 #### Writing Style
 
-```markdown
+````markdown
 # Good: Clear, actionable heading
 ## How to Transform Image Colors
 
@@ -947,15 +975,17 @@ Transform images using attractors with this simple pattern:
 
 ```bash
 imgcolorshine shine input.jpg "color;tolerance;strength"
-```
+````
 
 This command creates a color attractor that pulls existing colors toward the specified target.
 
 # Bad: Vague, technical heading
+
 ## Color Transformation API Usage Patterns
 
 The color transformation subsystem utilizes the attractor paradigm to implement perceptual color space modifications via the OKLCH color model.
-```
+
+````
 
 ## Release Process
 
@@ -1009,7 +1039,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
-```
+````
 
 ## Community and Support
 
@@ -1023,18 +1053,21 @@ jobs:
 ### Contributing Areas
 
 #### For Beginners
+
 - Documentation improvements
 - Test case additions
 - Bug reports with minimal examples
 - Performance benchmarking
 
 #### For Experienced Developers
+
 - New algorithm implementations
 - Performance optimizations
 - Platform-specific enhancements
 - API design improvements
 
 #### For Researchers
+
 - Color science improvements
 - Perceptual metrics
 - Novel transformation algorithms
@@ -1043,24 +1076,27 @@ jobs:
 ## Future Roadmap
 
 ### Short Term (Next Release)
+
 - HDR image support
 - Apple Silicon optimization
 - Enhanced error reporting
 - Configuration file support
 
 ### Medium Term (6-12 months)
+
 - Real-time processing mode
 - Video frame processing
 - Advanced color harmony detection
 - Machine learning integration
 
 ### Long Term (1+ years)
+
 - Complete rewrite in Rust (imgcolorshine-rs)
 - WebAssembly support for browsers
 - Professional GUI application
 - Plugin ecosystem
 
 !!! success "Ready to Contribute!"
-    You're now equipped with everything needed to contribute to imgcolorshine. Whether fixing bugs, optimizing performance, or adding features, your contributions help make color transformation better for everyone.
+You're now equipped with everything needed to contribute to imgcolorshine. Whether fixing bugs, optimizing performance, or adding features, your contributions help make color transformation better for everyone.
 
 Start with the [good first issue](https://github.com/twardoch/imgcolorshine/labels/good%20first%20issue) label on GitHub to find beginner-friendly tasks.
